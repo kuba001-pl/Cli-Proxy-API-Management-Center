@@ -4,9 +4,14 @@ import { useState, type CSSProperties } from 'react';
 import { usePrivacyStore } from '@/stores/usePrivacyStore';
 import { privacyText } from '@/utils/privacy';
 import { useTranslation } from 'react-i18next';
+<<<<<<< HEAD
 import { Link } from 'react-router-dom';
 import { IconAlertTriangle, IconKey, IconRefreshCw } from '@/components/ui/icons';
 import type { ClaudeQuotaState, ResolvedTheme } from '@/types';
+=======
+import { IconRefreshCw } from '@/components/ui/icons';
+import type { ClaudeQuotaState, CodexQuotaState, ResolvedTheme } from '@/types';
+>>>>>>> 43a233c5 (feat(quota): expose Codex credit overage controls)
 import { resolveQuotaErrorMessage } from '@/utils/quota';
 import { getQuotaPrivacyDisplayName } from '@/utils/quota/identity';
 import {
@@ -23,6 +28,9 @@ import { useClaudeResetGrants } from '../providers/claude/ClaudeResetGrants';
 import { ClaudeResetGrantDialog } from '../providers/claude/ClaudeResetGrantDialog';
 import { ClaudeResetGrantDetails } from '../providers/claude/ClaudeResetGrantDetails';
 import { hasClaudeUsageData } from '../providers/claude/data';
+import { CodexCreditOverageDialog } from '../providers/codex/CodexCreditOverageDialog';
+import { CodexCreditOverageRow } from '../providers/codex/CodexCreditOverageRow';
+import { useCodexCreditOverage } from '../providers/codex/useCodexCreditOverage';
 import bodyStyles from './QuotaBody.module.scss';
 import styles from './QuotaCard.module.scss';
 
@@ -37,6 +45,8 @@ export type QuotaCardProps = {
   resetting: boolean;
   /** Initial cascade delay; null disables entrance motion for later mounts. */
   entranceDelayMs?: number | null;
+  /** Codex only: credentials in the panel sharing this account user's credit setting. */
+  creditOverageSharedCount?: number;
   onRefresh: () => void;
   onReset: () => void;
 };
@@ -49,6 +59,7 @@ export function QuotaCard(props: QuotaCardProps) {
     canRefresh,
     resetting,
     entranceDelayMs,
+    creditOverageSharedCount = 1,
     onRefresh,
     onReset,
   } = props;
@@ -117,6 +128,20 @@ export function QuotaCard(props: QuotaCardProps) {
         {t(`claude_reset.${claudeReset.message}`)}
       </div>
     ) : null;
+  const creditOverage = useCodexCreditOverage(
+    file,
+    entry.type === 'codex' ? (quota as CodexQuotaState | undefined) : undefined,
+    !canRefresh || loading || resetting
+  );
+  const codexAfterPlan = creditOverage.visible ? (
+    <CodexCreditOverageRow
+      entry={creditOverage.entry}
+      classes={quotaClasses}
+      disabled={creditOverage.blocked}
+      name={displayName}
+      onManage={creditOverage.openDialog}
+    />
+  ) : undefined;
   const showReset =
     status === 'success' &&
     Boolean(adapter.resetQuota) &&
@@ -242,7 +267,7 @@ export function QuotaCard(props: QuotaCardProps) {
           <adapter.Body
             quota={quota}
             classes={quotaClasses}
-            afterPlan={claudeAfterPlan}
+            afterPlan={entry.type === 'codex' ? codexAfterPlan : claudeAfterPlan}
             part="details"
           />
         ) : !retainedClaudeUsage ? (
@@ -272,6 +297,21 @@ export function QuotaCard(props: QuotaCardProps) {
           name={displayName}
           onConfirm={() => void claudeReset.confirm()}
           onClose={claudeReset.closeDialog}
+        />
+      )}
+      {creditOverage.context && (
+        <CodexCreditOverageDialog
+          open={creditOverage.open}
+          context={creditOverage.context}
+          entry={creditOverage.entry}
+          operation={creditOverage.operation}
+          writeDisabled={creditOverage.writeDisabled}
+          contextCurrent={creditOverage.contextCurrent}
+          sharedCredentialCount={creditOverageSharedCount}
+          pendingTarget={creditOverage.pendingTarget}
+          feedback={creditOverage.feedback}
+          onApply={(value) => void creditOverage.apply(value)}
+          onClose={creditOverage.closeDialog}
         />
       )}
     </article>
