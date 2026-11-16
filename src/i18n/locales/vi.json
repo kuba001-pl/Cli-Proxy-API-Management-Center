@@ -1426,7 +1426,11 @@
         "integer_range_0_65535": "Nhập số nguyên từ 0 đến 65535",
         "integer": "Nhập một số nguyên",
         "unsafe_integer_use_source": "Số nguyên này vượt quá phạm vi mà trình chỉnh sửa trực quan có thể xử lý chính xác. Hãy chỉnh sửa cài đặt này ở chế độ mã nguồn YAML.",
-        "invalid_catalog_source": "Nhập URL http(s) hoặc đường dẫn tệp tuyệt đối."
+        "invalid_catalog_source": "Nhập URL http(s) hoặc đường dẫn tệp tuyệt đối.",
+        "payload_replace_invalid_target": "Chỉ hỗ trợ tin nhắn người dùng: target.role phải là user.",
+        "payload_replace_invalid_positions": "Chọn tất cả tin nhắn người dùng hoặc nhập danh sách vị trí không rỗng gồm các số nguyên dương, không được chọn cả hai.",
+        "payload_replace_invalid_models": "Thêm ít nhất một mô hình có tên không rỗng và các điều kiện hợp lệ.",
+        "payload_replace_invalid_replacements": "Thêm ít nhất một phép thay thế. Mỗi mục phải chứa đúng một ánh xạ từ chuỗi sang chuỗi với văn bản nguồn không rỗng; văn bản thay thế rỗng sẽ xóa văn bản nguồn."
       },
       "common": {
         "edit": "Chỉnh sửa",
@@ -1621,6 +1625,22 @@
           "devin": "Danh mục Devin",
           "placeholder": "Mặc định"
         }
+      },
+      "payload_replace": {
+        "title": "Thay thế văn bản người dùng",
+        "description": "Áp dụng sau các quy tắc ghi đè và trước các bộ lọc. Các phép thay thế nguyên văn được thực hiện theo thứ tự trong danh sách trên văn bản người dùng hiện có.",
+        "target": "Phạm vi áp dụng",
+        "replacements": "Các phép thay thế",
+        "target_all": "Tất cả tin nhắn người dùng",
+        "target_positions": "Vị trí tin nhắn người dùng",
+        "target_hint": "Vị trí được đánh số từ 1 trong các tin nhắn người dùng ở phần thân yêu cầu cuối cùng gửi đến máy chủ thượng nguồn, kể cả tin nhắn không có văn bản có thể chỉnh sửa. Chọn tất cả tin nhắn hoặc nhập các vị trí phân cách bằng dấu phẩy.",
+        "from": "Văn bản nguồn",
+        "to": "Văn bản thay thế (để trống để xóa)",
+        "add_replacement": "Thêm phép thay thế",
+        "move_up": "Di chuyển lên",
+        "move_down": "Di chuyển xuống",
+        "reset_invalid": "Đặt lại quy tắc không hợp lệ",
+        "invalid_hint": "Quy tắc này chứa giá trị không được hỗ trợ hoặc sai định dạng. Hãy sửa trong YAML hoặc đặt lại quy tắc trước khi chỉnh sửa."
       }
     },
     "source_changes_before_visual": "Lưu hoặc hủy các chỉnh sửa mã nguồn chưa lưu trước khi chuyển sang chế độ trực quan.",
