@@ -481,9 +481,9 @@ export function SystemPage() {
                           <span className={styles.modelName}>
                             {privacyText(privacyEnabled, model.name)}
                           </span>
-                          {model.alias && (
+                          {(model.alias || model.displayName) && (
                             <span className={styles.modelAlias}>
-                              {privacyText(privacyEnabled, model.alias)}
+                              {privacyText(privacyEnabled, model.alias || model.displayName || '')}
                             </span>
                           )}
                         </span>
