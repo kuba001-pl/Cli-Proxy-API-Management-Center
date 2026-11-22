@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Collapsible } from '@/components/ui/Collapsible';
 import type { ConfigSectionProps } from '../../types';
+import { OAuthErrorRulesEditor } from '../blocks/OAuthErrorRulesEditor';
+import { invalidOAuthChannel } from '../../visualOAuthErrorRules';
 import { CodexLiveICEServersEditor } from '../blocks/CodexLiveICEServersEditor';
 import { getValidationMessage } from '../blocks/shared';
 import {
@@ -25,6 +27,26 @@ export function SectionOAuthBehavior({
       hint={t('config_management.visual.additions.oauthHint')}
     >
       <FieldStack>
+        <SettingList>
+          <BlockSetting
+            fieldId="oauthErrorRules"
+            label={t('config_management.visual.additions.oauthErrorRules.label')}
+            description={t('config_management.visual.additions.oauthErrorRules.hint')}
+            error={
+              validationErrors?.oauthErrorRules
+                ? t('config_management.visual.validation.invalid_oauth_error_rules', {
+                    channel: invalidOAuthChannel(values.oauthErrorRules),
+                  })
+                : undefined
+            }
+          >
+            <OAuthErrorRulesEditor
+              value={values.oauthErrorRules}
+              disabled={disabled}
+              onChange={(oauthErrorRules) => onChange({ oauthErrorRules })}
+            />
+          </BlockSetting>
+        </SettingList>
         <SettingList title={t('config_management.visual.additions.claudeTitle')}>
           <ToggleSetting
             fieldId="claudeModelLevelCooling"

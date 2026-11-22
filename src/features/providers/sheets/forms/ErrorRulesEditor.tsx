@@ -18,12 +18,19 @@ export interface ErrorRulesEditorProps {
   rules: ErrorRuleDraft[];
   onChange: (rules: ErrorRuleDraft[]) => void;
   disabled: boolean;
+  showOrderHint?: boolean;
+  trimMatches?: boolean;
 }
 
 const actions: readonly string[] = ERROR_RULE_ACTIONS;
 const key = 'providersPage.errorRules';
 
-export function ErrorRulesEditor({ rules, onChange, disabled }: ErrorRulesEditorProps) {
+export function ErrorRulesEditor({
+  rules,
+  onChange,
+  disabled,
+  trimMatches = false,
+}: ErrorRulesEditorProps) {
   const { t } = useTranslation();
   const id = useId();
   const counter = useRef(0);
@@ -50,7 +57,7 @@ export function ErrorRulesEditor({ rules, onChange, disabled }: ErrorRulesEditor
       <p className={form.sectionDesc}>{t(`${key}.hint`)}</p>
       {rules.length === 0 && <p className={form.sectionDesc}>{t(`${key}.empty`)}</p>}
       {rules.map((rule, index) => {
-        const error = touched.has(rule.id) ? validateErrorRule(rule) : null;
+        const error = touched.has(rule.id) ? validateErrorRule(rule, trimMatches) : null;
         const errorId = `${id}-${rule.id}-error`;
         const statusError = error === `${key}.invalidStatus`;
         const actionError = error === `${key}.invalidAction`;

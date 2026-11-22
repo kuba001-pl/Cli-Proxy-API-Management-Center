@@ -31,9 +31,9 @@ const populated = {
 };
 
 describe('server configuration UI', () => {
-  test('keeps eight searchable anchors in connectivity without adding a tab', () => {
+  test('keeps nine searchable anchors in connectivity without adding a tab', () => {
     expect(CONFIG_SECTION_IDS).toHaveLength(6);
-    expect(extras).toHaveLength(8);
+    expect(extras).toHaveLength(9);
     expect(extras.map((e) => e.yamlKeys?.join('.'))).not.toContain(
       'server.discovery.advertise-management'
     );
@@ -45,13 +45,14 @@ describe('server configuration UI', () => {
       expect(markup).toContain(escapeText(translations.t(entry.labelKey)));
       expect(markup).toContain(escapeText(translations.t(entry.hintKey!)));
       const path = entry.yamlKeys!.join('.');
-      expect(path).toMatch(/^server\.(trusted-proxies|discovery\.)/);
+      expect(path).toMatch(/^server\.(server-id|trusted-proxies|discovery\.)/);
       expect(
         searchConfigFields(path, (key) => translations.t(key)).map((e) => e.fieldId)
       ).toContain(entry.fieldId);
     }
     expect(SECTION_VALIDATION_FIELDS.connectivity).toEqual([
       'port',
+      'serverId',
       'trustedProxies',
       'discoveryServiceType',
       'maxRequestBodyBytes',
@@ -65,7 +66,7 @@ describe('server configuration UI', () => {
     expect(markup).toContain(
       escapeText(translations.t('config_management.visual.serverExtras.discoveryTitle'))
     );
-    for (const entry of extras.filter((e) => e.fieldId !== 'trustedProxies')) {
+    for (const entry of extras.filter((e) => e.yamlKeys?.[1] === 'discovery')) {
       expect(markup).toContain(`id="cfg-field-${entry.fieldId}"`);
     }
     expect(DEFAULT_VISUAL_VALUES.discoveryEnabled).toBe(false);

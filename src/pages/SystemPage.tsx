@@ -417,6 +417,12 @@ export function SystemPage() {
               <div className={styles.tileSub}>
                 {privacyIdentity(privacyEnabled, auth.apiBase) || '-'}
               </div>
+              {config?.serverId && (
+                <div className={styles.tileSub}>
+                  {t('config_management.visual.serverExtras.serverId.label')}{' '}
+                  <code>{privacyIdentity(privacyEnabled, config.serverId)}</code>
+                </div>
+              )}
             </div>
           </div>
         </section>
