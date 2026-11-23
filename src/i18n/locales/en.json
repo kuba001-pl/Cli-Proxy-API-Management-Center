@@ -466,6 +466,7 @@
     "plan_ultra_lite": "Ultra Lite"
   },
   "antigravity_quota": {
+    "verify_account": "Verify your account to continue.",
     "title": "Antigravity Quota",
     "empty_title": "No Antigravity Auth Files",
     "empty_desc": "Upload an Antigravity credential to view remaining quota.",
@@ -1743,6 +1744,7 @@
     "upcoming_empty": "No upcoming resets for this window.",
     "upcoming_show_all": "Show all {{count}} resets",
     "upcoming_show_less": "Show fewer resets",
+    "open_verification_link": "Open verification link",
     "search_label": "Search accounts",
     "search_placeholder": "Search by filename or email",
     "search_empty_title": "No matching accounts",

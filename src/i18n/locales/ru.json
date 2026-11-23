@@ -472,6 +472,7 @@
     "plan_ultra_lite": "Ultra Lite"
   },
   "antigravity_quota": {
+    "verify_account": "Подтвердите аккаунт, чтобы продолжить.",
     "title": "Квота Antigravity",
     "empty_title": "Файлы авторизации Antigravity отсутствуют",
     "empty_desc": "Загрузите учётные данные Antigravity, чтобы увидеть оставшуюся квоту.",
@@ -1759,6 +1760,7 @@
     "upcoming_empty": "Для этого окна нет предстоящих сбросов.",
     "upcoming_show_all": "Показать все сбросы: {{count}}",
     "upcoming_show_less": "Свернуть список сбросов",
+    "open_verification_link": "Открыть ссылку для подтверждения",
     "search_label": "Поиск аккаунтов",
     "search_placeholder": "Поиск по имени файла или электронной почте",
     "search_empty_title": "Аккаунты не найдены",

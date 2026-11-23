@@ -466,6 +466,7 @@
     "plan_ultra_lite": "Ultra Lite"
   },
   "antigravity_quota": {
+    "verify_account": "Devam etmek için hesabınızı doğrulayın.",
     "title": "Antigravity Kotası",
     "empty_title": "Antigravity Kimlik Dosyası Yok",
     "empty_desc": "Kalan Kotayı Görmek için Bir Antigravity Kimlik Bilgisi Yükle.",
@@ -1743,6 +1744,7 @@
     "upcoming_empty": "Bu aralık için yaklaşan sıfırlama yok.",
     "upcoming_show_all": "{{count}} sıfırlamanın tümünü göster",
     "upcoming_show_less": "Daha az sıfırlama göster",
+    "open_verification_link": "Doğrulama bağlantısını aç",
     "search_label": "Hesap Ara",
     "search_placeholder": "Dosya Adına veya E-postaya Göre Ara",
     "search_empty_title": "Eşleşen Hesap Yok",
