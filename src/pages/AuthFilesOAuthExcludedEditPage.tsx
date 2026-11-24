@@ -406,6 +406,7 @@ export function AuthFilesOAuthExcludedEditPage() {
             <div className={styles.editorBody}>
               {resolvedProviderKey ? (
                 <ExcludedModelsPicker
+                  key={resolvedProviderKey}
                   value={effectiveRules}
                   onChange={handleRulesChange}
                   candidates={candidates}
