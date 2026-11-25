@@ -1746,7 +1746,7 @@
     "retry": "重试",
     "title": "配额",
     "description": "集中查看 OAuth 额度与剩余情况",
-    "refresh_all_credentials": "刷新全部配额",
+    "refresh_page_quotas": "刷新本页额度",
     "sort_label": "排序",
     "sort_default": "默认",
     "sort_soonest": "最快恢复优先",

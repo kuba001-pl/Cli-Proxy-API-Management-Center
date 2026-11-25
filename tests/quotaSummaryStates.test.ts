@@ -158,12 +158,12 @@ describe('quota summary state', () => {
           attentionCount,
           refreshing: false,
           disableControls: false,
-          onRefreshAll: () => {},
+          onRefreshPage: () => {},
         })
       );
     expect(header(0, 0)).toContain(i18n.t('quota_management.load_all'));
     const loaded = header(1, 1);
-    expect(loaded).toContain(i18n.t('quota_management.refresh_all_credentials'));
+    expect(loaded).toContain(i18n.t('quota_management.refresh_page_quotas'));
     expect(loaded).toContain('1 needs attention');
   });
 });

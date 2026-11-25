@@ -1754,7 +1754,7 @@
     "retry": "Yeniden dene",
     "title": "Kota",
     "description": "Antigravity, Codex, Claude, Kimi ve xAI Kimlik Bilgileri için OAuth Kota Durumunu İzle.",
-    "refresh_all_credentials": "Tüm kotaları yenile",
+    "refresh_page_quotas": "Bu Sayfadaki Kotaları Yenile",
     "sort_label": "Sırala",
     "sort_default": "Varsayılan",
     "sort_soonest": "En Yakın Toparlanma",

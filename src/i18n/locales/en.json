@@ -1754,7 +1754,7 @@
     "retry": "Retry",
     "title": "Quota",
     "description": "Monitor OAuth quota status for Antigravity, Codex, Claude, Kimi, and xAI credentials.",
-    "refresh_all_credentials": "Refresh all quotas",
+    "refresh_page_quotas": "Refresh quotas on this page",
     "sort_label": "Sort",
     "sort_default": "Default",
     "sort_soonest": "Soonest recovery",
