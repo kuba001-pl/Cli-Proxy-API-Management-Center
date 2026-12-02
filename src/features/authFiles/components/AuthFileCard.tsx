@@ -49,7 +49,8 @@ import { summarizeAuthFileQuota, type AuthFileCachedQuota } from '../quotaSummar
 import { resolveAuthFileQuotaType } from '@/features/authFiles/logic';
 import type { AuthFileStatusBarData } from '@/features/authFiles/hooks/useAuthFilesStatusBarCache';
 import { AuthFileQuotaSection } from '@/features/authFiles/components/AuthFileQuotaSection';
-import { recoveryValue } from '../recoveryValue';
+import { InfoTip } from '@/components/ui/Tooltip';
+import { needsRecoverySignIn, recoverySignInLabel } from '../recoveryValue';
 import { AuthFileCooldownSection } from './AuthFileCooldownSection';
 import { getSiwcBindingStatus, supportsSiwcBinding } from '@/features/oauth/siwcBinding';
 import { SiwcStatusBadge } from '@/features/oauth/components/SiwcStatusBadge';
@@ -136,6 +137,9 @@ export function AuthFileCard(props: AuthFileCardProps) {
   // The known error says the sign-in itself expired: a refresh cannot fix it, a new sign-in can.
   const needsSignIn = needsAuthFileReauth(file);
   const navigate = useNavigate();
+  // Backend-reported recovery sign-in verdict moves its technical reason into the prompt's tip.
+  const needsRecovery = needsRecoverySignIn(file.recovery);
+  const signInLabel = needsRecovery ? recoverySignInLabel(t, file.recovery) : '';
 
   const priorityValue = Number.isSafeInteger(file.priority) ? file.priority : undefined;
   const weightValue = Number.isSafeInteger(file.weight) ? file.weight : undefined;
@@ -156,17 +160,27 @@ export function AuthFileCard(props: AuthFileCardProps) {
   const deleteDisabled = disableControls || deleting === file.name || isManualRefreshing;
   // Labelled row actions (the ellipsis is a real menu; the chevron alone expands details).
   const menuItems: ResourceActionsMenuItem[] = [
-    ...(needsSignIn
+    ...(needsRecovery && props.onRecovery
       ? [
           {
-            key: 'sign-in',
-            label: t('auth_files.sign_in_again'),
+            key: 'recovery-sign-in',
+            label: t('recovery.sign_in'),
             icon: <IconKey size={14} />,
             disabled: disableControls,
-            onSelect: () => navigate('/oauth'),
+            onSelect: () => props.onRecovery?.(file),
           },
         ]
-      : []),
+      : needsSignIn
+        ? [
+            {
+              key: 'sign-in',
+              label: t('auth_files.sign_in_again'),
+              icon: <IconKey size={14} />,
+              disabled: disableControls,
+              onSelect: () => navigate('/oauth'),
+            },
+          ]
+        : []),
     ...(showModelsButton
       ? [
           {
@@ -277,7 +291,11 @@ export function AuthFileCard(props: AuthFileCardProps) {
             {isProblem && (
               <span className={styles.problemLabel} title={rawStatusMessage || undefined}>
                 <IconAlertTriangle size={12} aria-hidden="true" />
-                {t(needsSignIn ? 'auth_files.problem_label_sign_in' : 'auth_files.problem_label')}
+                {t(
+                  needsRecovery || needsSignIn
+                    ? 'auth_files.problem_label_sign_in'
+                    : 'auth_files.problem_label'
+                )}
               </span>
             )}
             {file.disabled === true && (
@@ -361,7 +379,7 @@ export function AuthFileCard(props: AuthFileCardProps) {
           </p>
         )}
 
-        {rawStatusMessage && hasStatusWarning && (
+        {rawStatusMessage && hasStatusWarning && !needsRecovery && (
           <div className={styles.warning} title={rawStatusMessage}>
             <IconInfo className={styles.warningIcon} size={14} />
             <span className={styles.warningText}>{rawStatusMessage}</span>
@@ -380,16 +398,23 @@ export function AuthFileCard(props: AuthFileCardProps) {
           </div>
         )}
 
-        {file.recovery && (
-          <Button
-            size="sm"
-            variant="secondary"
-            disabled={disableControls || !props.onRecovery}
-            onClick={() => props.onRecovery?.(file)}
-          >
-            {t('recovery.title')}
-            {file.recovery.stage && ` · ${recoveryValue(t, file.recovery.stage)}`}
-          </Button>
+        {needsRecovery && (
+          <div className={styles.signIn}>
+            <span className={styles.signInStatus}>
+              <span className={styles.signInDot} aria-hidden="true" />
+              {signInLabel}
+            </span>
+            {rawStatusMessage && <InfoTip content={rawStatusMessage} label={signInLabel} />}
+            <button
+              type="button"
+              className={styles.signInAction}
+              disabled={disableControls || !props.onRecovery}
+              onClick={() => props.onRecovery?.(file)}
+              aria-haspopup="dialog"
+            >
+              {t('recovery.sign_in')}
+            </button>
+          </div>
         )}
 
         <AuthFileCooldownSection

@@ -19,6 +19,7 @@ import { normalizeOAuthProviderKey } from '@/utils/providerKeys';
 import { parseTimestamp } from '@/utils/timestamp';
 import { TYPE_COLORS } from '@/utils/quota';
 import { formatDisplayTimestamp } from '@/utils/dateFormat';
+import { fileNeedsRecoverySignIn } from './recoveryValue';
 
 export type { ResolvedTheme, ThemeColors, TypeColorSet } from '@/types';
 export type AuthFileModelItem = {
@@ -152,8 +153,7 @@ export const isProblemAuthFile = (file: AuthFileItem): boolean => {
   const status = typeof file.status === 'string' ? file.status.trim().toLowerCase() : '';
   if (file.disabled === true || status === 'disabled') return false;
   return (
-    file.recovery?.requiresSignIn === true ||
-    file.recovery?.action === 'sign_in' ||
+    fileNeedsRecoverySignIn(file) ||
     file.unavailable === true ||
     status === 'error' ||
     hasAuthFileStatusWarning(file)
