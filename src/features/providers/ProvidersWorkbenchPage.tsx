@@ -25,6 +25,7 @@ import { useProviderWorkbench } from './useProviderWorkbench';
 import {
   getProviderFilterState,
   readProvidersWorkbenchUiState,
+  resolveActiveProviderBrand,
   writeProvidersWorkbenchUiState,
   type ProviderFilterState,
   type ProvidersWorkbenchUiState,
@@ -136,10 +137,7 @@ export function ProvidersWorkbenchPage() {
   );
 
   const groups = useMemo(() => workbench.snapshot?.groups ?? [], [workbench.snapshot]);
-  const firstVisibleBrand = groups[0]?.id ?? 'gemini';
-  const activeBrand = groups.some((group) => group.id === uiState.activeBrand)
-    ? uiState.activeBrand
-    : firstVisibleBrand;
+  const activeBrand = resolveActiveProviderBrand(groups, uiState.activeBrand);
   const activeFilterState = getProviderFilterState(uiState, activeBrand);
   const filter = activeFilterState.filter;
   const providerSortBy = activeFilterState.sortBy;
