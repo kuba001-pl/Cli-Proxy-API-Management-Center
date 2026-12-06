@@ -50,6 +50,13 @@
   @include text-label;
 }
 
+.labelLine {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 18px;
+}
+
 .labelHint {
   color: var(--text-tertiary);
   font-size: $text-xs;

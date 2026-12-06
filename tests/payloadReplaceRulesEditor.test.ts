@@ -53,7 +53,7 @@ describe('payload replacement editor', () => {
 
   test('all mode excludes the positions input', () => {
     const html = render([{ ...rule, target: { role: 'user', all: true, positions: '' } }]);
-    expect(html).not.toMatch(/<input[^>]*type="text"/);
+    expect(html).not.toContain(`aria-label="${i18n.t(`${prefix}target_positions`)}"`);
     expect(html).not.toContain(i18n.t(`${prefix}target_hint`));
     expect(html).toMatch(/data-side="start"/);
     expect(html.match(/<input[^>]*type="radio"[^>]*checked=""/g)).toHaveLength(1);

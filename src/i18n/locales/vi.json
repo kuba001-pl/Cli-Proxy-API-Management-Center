@@ -1425,6 +1425,7 @@
         "invalid_ice_servers": "Mỗi máy chủ ICE cần ít nhất một URL stun:, stuns:, turn:, hoặc turns: hợp lệ",
         "integer_range_0_65535": "Nhập số nguyên từ 0 đến 65535",
         "integer": "Nhập một số nguyên",
+        "unsafe_integer_use_source": "Số nguyên này vượt quá phạm vi mà trình chỉnh sửa trực quan có thể xử lý chính xác. Hãy chỉnh sửa cài đặt này ở chế độ mã nguồn YAML.",
         "invalid_catalog_source": "Nhập URL http(s) hoặc đường dẫn tệp tuyệt đối.",
         "payload_replace_invalid_target": "Vai trò đích phải là user, system hoặc developer.",
         "payload_replace_invalid_positions": "Chọn tất cả tin nhắn của vai trò đã chọn hoặc nhập danh sách vị trí gồm các số nguyên dương, không chọn cả hai.",

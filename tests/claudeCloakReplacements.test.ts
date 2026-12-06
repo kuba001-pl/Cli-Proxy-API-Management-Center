@@ -1,5 +1,6 @@
 import { afterEach, expect, test } from 'bun:test';
 import { apiClient } from '@/services/api/client';
+import { mockConditionalProviderWrites } from './helpers/conditionalProviderWrites';
 import { providersApi } from '@/services/api/providers';
 import { normalizeProviderGroups } from '@/services/api/transformers';
 import { buildProviderKeyConfig } from '@/features/providers/useProviderWorkbench';
@@ -22,6 +23,7 @@ const row = (cloak: unknown) =>
   ])[0] as ProviderKeyConfig;
 const originalGet = apiClient.get;
 const originalPut = apiClient.put;
+mockConditionalProviderWrites();
 afterEach(() => {
   apiClient.get = originalGet;
   apiClient.put = originalPut;

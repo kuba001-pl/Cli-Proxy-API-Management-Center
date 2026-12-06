@@ -11,6 +11,7 @@ import {
   IconX,
 } from '@/components/ui/icons';
 import { Collapsible } from '@/components/ui/Collapsible';
+import { FieldLabel } from '@/components/ui/FieldLabel';
 import { Select } from '@/components/ui/Select';
 import {
   DISABLE_ALL_RULE,
