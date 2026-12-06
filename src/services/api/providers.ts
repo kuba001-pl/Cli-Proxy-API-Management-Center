@@ -46,10 +46,10 @@ const serializeApiKeyEntry = (entry: ApiKeyEntry) => {
   return payload;
 };
 
-const serializeRuntimePolicy = (config: ProviderRuntimePolicy, supportsErrors = true) => {
+const serializeRuntimePolicy = (config: ProviderRuntimePolicy) => {
   const payload: Record<string, unknown> = {};
   if (config.requestRetry !== undefined) payload['request-retry'] = config.requestRetry;
-  if (supportsErrors && config.requestScopedErrors !== undefined) {
+  if (config.requestScopedErrors !== undefined) {
     payload['request-scoped-errors'] = config.requestScopedErrors.map(serializeErrorRule);
   }
   return payload;
@@ -148,7 +148,7 @@ const serializeVertexModelAliases = (models?: ModelAlias[]) =>
 const serializeVertexKey = (config: ProviderKeyConfig) => {
   const payload: Record<string, unknown> = {
     'api-key': config.apiKey,
-    ...serializeRuntimePolicy(config, false),
+    ...serializeRuntimePolicy(config),
   };
   if (config.disableCooling !== undefined) payload['disable-cooling'] = config.disableCooling;
   if (config.priority !== undefined) payload.priority = config.priority;

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, type Ref } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, type Ref } from 'react';
 import CodeMirror, { type ReactCodeMirrorRef } from '@uiw/react-codemirror';
 import { yaml } from '@codemirror/lang-yaml';
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
@@ -95,18 +95,19 @@ export default function ConfigSourceEditor({
     raw.current = value;
   }, [value]);
 
+  const handleChange = useCallback(
+    (_: string, update: ViewUpdate) => {
+      raw.current = applySourceChanges(raw.current, update.changes);
+      onChange?.(raw.current);
+    },
+    [onChange]
+  );
+
   return (
     <CodeMirror
       ref={editorRef}
       value={value.replace(/\r\n?/g, '\n')}
-      onChange={
-        readOnly || !onChange
-          ? undefined
-          : (_, update) => {
-              raw.current = applySourceChanges(raw.current, update.changes);
-              onChange(raw.current);
-            }
-      }
+      onChange={readOnly || !onChange ? undefined : handleChange}
       extensions={extensions}
       theme={theme === 'dark' ? darkBase : lightBase}
       editable={readOnly ? false : editable}

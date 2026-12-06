@@ -39,7 +39,7 @@ export function SectionOAuthBehavior({
               return invalid
                 ? t('config_management.visual.validation.invalid_oauth_error_rules', {
                     channel: invalid.channel,
-                    number: invalid.number,
+                    number: invalid.ruleNumber,
                   })
                 : undefined;
             })()}
