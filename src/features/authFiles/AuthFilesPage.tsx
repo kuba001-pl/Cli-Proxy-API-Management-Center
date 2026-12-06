@@ -20,6 +20,8 @@ import {
   type QuotaProviderType,
   type ResolvedTheme,
 } from '@/features/authFiles/constants';
+import { apiClient } from '@/services/api/client';
+import { CredentialRecoveryDialog } from './components/CredentialRecoveryDialog';
 import { AuthFileCard } from '@/features/authFiles/components/AuthFileCard';
 import { AuthFileDetailsSheet } from '@/features/authFiles/components/AuthFileDetailsSheet';
 import { getAuthFileRefreshKey } from '@/features/authFiles/manualRefresh';
@@ -39,6 +41,7 @@ import { invalidateAuthFileDerivedCaches } from '@/features/authFiles/cacheInval
 import { getAuthFileListResults } from '@/features/authFiles/logic';
 import { useAuthFilesData } from '@/features/authFiles/hooks/useAuthFilesData';
 import { useAuthFilesModels } from '@/features/authFiles/hooks/useAuthFilesModels';
+import { useModelCatalogSync } from '@/features/authFiles/hooks/useModelCatalogSync';
 import { useAuthFilesOauth } from '@/features/authFiles/hooks/useAuthFilesOauth';
 import { useAuthFilesPrefixProxyEditor } from '@/features/authFiles/hooks/useAuthFilesPrefixProxyEditor';
 import { useAuthFilesStatusBarCache } from '@/features/authFiles/hooks/useAuthFilesStatusBarCache';
@@ -85,6 +88,10 @@ export function AuthFilesPage() {
   const isCurrentLayer = pageTransitionLayer ? pageTransitionLayer.status === 'current' : true;
   const navigate = useNavigate();
 
+  const [recoveryTarget, setRecoveryTarget] = useState<{ key: string; revision: number } | null>(
+    null
+  );
+  const closeRecovery = useCallback(() => setRecoveryTarget(null), []);
   const [filter, setFilter] = useState<'all' | string>('all');
   const [statusFilterMode, setStatusFilterMode] = useState<AuthFilesStatusFilterMode>('all');
   const [compactMode, setCompactMode] = useState(false);
@@ -116,8 +123,13 @@ export function AuthFilesPage() {
     [invalidateModels]
   );
 
+  const { syncingModelCatalog, syncModelCatalog } = useModelCatalogSync(() => {
+    invalidateModels();
+  });
+
   const {
     files,
+    filesRevision,
     selectedFiles,
     selectionCount,
     loading,
@@ -152,6 +164,10 @@ export function AuthFilesPage() {
     batchDelete,
   } = useAuthFilesData({ onFilesMutated: invalidateDerivedCaches });
 
+  const recoveryFile =
+    recoveryTarget?.revision === apiClient.getConnectionRevision()
+      ? files.find((file) => getAuthFileRefreshKey(file) === recoveryTarget.key)
+      : undefined;
   const statusBarCache = useAuthFilesStatusBarCache(files);
 
   const {
@@ -563,6 +579,7 @@ export function AuthFilesPage() {
     .filter(Boolean)
     .join(' ');
 
+
   return (
     <div className={styles.page}>
       <VaultHeader
@@ -573,6 +590,9 @@ export function AuthFilesPage() {
         disableControls={disableControls}
         onUpload={handleUploadClick}
         onRefresh={() => void handleHeaderRefresh()}
+        syncingModelCatalog={syncingModelCatalog}
+        modelCatalogSyncDisabled={connectionStatus !== 'connected'}
+        onSyncModelCatalog={() => void syncModelCatalog()}
         refreshingCredentials={refreshingAllCredentials}
         credentialRefreshDisabled={Object.keys(manualRefreshing).length > 0}
         onRefreshCredentials={handleRefreshAllCredentials}
@@ -708,6 +728,17 @@ export function AuthFilesPage() {
                   quotaFilterType={activeQuotaFilter}
                   statusBarCache={statusBarCache}
                   entranceDelayMs={cardEntranceDelay(index)}
+                  onRecovery={
+                    filesRevision !== apiClient.getConnectionRevision()
+                      ? undefined
+                      : (targetFile) => {
+                          if (filesRevision === apiClient.getConnectionRevision())
+                            setRecoveryTarget({
+                              key: getAuthFileRefreshKey(targetFile),
+                              revision: filesRevision,
+                            });
+                        }
+                  }
                   onShowModels={showModels}
                   onDownload={handleDownload}
                   onManualRefresh={handleManualRefresh}
@@ -797,6 +828,18 @@ export function AuthFilesPage() {
         onCopyText={copyTextWithNotification}
       />
 
+      {isCurrentLayer && recoveryFile && recoveryTarget && !disableControls && (
+        <CredentialRecoveryDialog
+          file={recoveryFile}
+          revision={recoveryTarget.revision}
+          key={recoveryTarget.key}
+          onClose={closeRecovery}
+          onRefresh={() => {
+            invalidateDerivedCaches([recoveryFile.name]);
+            void loadFiles({ background: true });
+          }}
+        />
+      )}
       <AuthFileDetailsSheet
         disableControls={disableControls}
         editor={prefixProxyEditor}

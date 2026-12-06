@@ -1,4 +1,12 @@
 {
+  "recovery": {
+    "sign_in": "Yeniden oturum aç",
+    "sign_in_required": "Oturum açmak gerekiyor",
+    "expired_sign_in_required": "Süre doldu; yeniden oturum açın",
+    "wrongCallback": "Bu oturum açma denemesinin geri çağrı adresini yapıştırın.",
+    "sign_in_hint": "Aynı hesapla burada oturum açın. Başka bir makinede veya istemcide oturum açmak bu proxy’yi güncellemez.",
+    "signed_in": "Yeniden oturum açıldı"
+  },
   "common": {
     "login": "Giriş",
     "logout": "Çıkış",
@@ -17,6 +25,8 @@
     "success": "Başarılı",
     "error": "Hata",
     "info": "Bilgi",
+    "more_info": "Daha fazla bilgi",
+    "more_info_about": "{{label}} hakkında bilgi",
     "warning": "Uyarı",
     "loading": "Yükleniyor...",
     "connecting": "Bağlanıyor...",
@@ -442,7 +452,11 @@
     "reload_list": "Dosyaları Yeniden Yükle",
     "quota_refresh_hint": "Yalnızca Bu Kimlik Bilgisinin Kotasını Yenile",
     "quota_refresh_success": "“{{name}}” için Kota Yenilendi",
-    "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}"
+    "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}",
+    "sync_catalog_button": "Model kataloğunu eşitle",
+    "sync_catalog_success": "Model kataloğu eşitlendi. Güncellenen sağlayıcılar: {{providers}}",
+    "sync_catalog_unchanged": "Model kataloğu eşitlendi. Değişiklik yok.",
+    "sync_catalog_failed": "Model kataloğu eşitlenemedi"
   },
   "antigravity_subscription": {
     "plan_unknown": "Bilinmiyor",
@@ -452,6 +466,7 @@
     "plan_ultra_lite": "Ultra Lite"
   },
   "antigravity_quota": {
+    "verify_account": "Devam etmek için hesabınızı doğrulayın.",
     "title": "Antigravity Kotası",
     "empty_title": "Antigravity Kimlik Dosyası Yok",
     "empty_desc": "Kalan Kotayı Görmek için Bir Antigravity Kimlik Bilgisi Yükle.",
@@ -515,10 +530,9 @@
     "cloud_session_credits": "Bulut Oturum Kredileri",
     "extra_usage_label": "Ek Kullanım",
     "extra_usage_enabled": "Etkin",
-    "extra_usage_disabled": "Devre Dışı",
+    "extra_usage_disabled": "Etkin değil",
     "usage_spent_limit": "Harcanan {{spent}} / Sınır {{limit}}",
     "usage_utilization": "%{{percent}} Kullanıldı",
-    "extra_usage_user_disabled": "Kullanıcı Tarafından Devre Dışı",
     "extra_usage_spend_limit_reached": "Harcama Sınırına Ulaşıldı",
     "extra_usage_disabled_reason": "Neden: {{reason}}",
     "dollar_balance_remaining": "{{amount}} Kaldı",
@@ -562,14 +576,17 @@
     "credit_unlimited": "Sınırsız",
     "reset_credits_label": "Elle Sıfırlamalar",
     "reset_credits_expiry_label": "Elle Sıfırlama Bitişi ({{timezone}})",
+    "reset_credit_select": "Manuel sıfırlama seçin",
+    "reset_credit_hint": "Seçilen manuel sıfırlama, “{{name}}” için Codex kotasını sıfırlamak üzere kullanılır. Sona erme saatleri yereldir.",
+    "reset_credit_unavailable": "Bu manuel sıfırlama artık kullanılamıyor. Yeniden denemeden önce kotayı yenileyin.",
     "reset_credit_number": "Sıfırlama {{index}}",
     "reset_credits_expiry_failed": "Elle Sıfırlama Bitişi Yüklenemedi: {{message}}",
     "reset_credits_invalid_payload": "Geçersiz Elle Sıfırlama Bitiş Yanıtı",
     "reset_button": "Kotayı Sıfırla",
     "reset_confirm_title": "Codex Kotasını Sıfırla",
-    "reset_confirm_message": "“{{name}}” için Codex Kotasını Sıfırlamak üzere 1 Elle Sıfırlama Tüketilir. Devam Edilsin Mi?",
     "reset_confirm_button": "Kotayı Sıfırla",
     "reset_not_confirmed": "Kota Sıfırlaması Onaylanmadı. Yeniden Denemeden Önce Kotayı Yenile.",
+    "reset_refresh_failed": "Kota sıfırlandı ancak güncel bakiye okunamadı. Kotayı yenileyin; bir sıfırlama hakkı daha kullanmayın.",
     "reset_cooldown_failed": "Kota Sıfırlandı ama Ağ Geçidi Soğuması Temizlenemedi. Özgün Bağlantıda Kimlik Bilgisi Sayfasındaki Soğumayı Temizle Seçeneğini Kullan. Başka Bir Sıfırlama Kullanma.",
     "reset_success": "“{{name}}” için Codex Kotası Sıfırlandı",
     "reset_failed": "“{{name}}” için Codex Kotası Sıfırlanamadı: {{message}}",
@@ -592,7 +609,6 @@
     "credit_overage_dialog_title": "Kullanım Limitinden Sonra Kredi Kullanımı",
     "credit_overage_account": "Hesap",
     "credit_overage_current": "Ayar durumu",
-    "credit_overage_unknown_hint": "Bu ayar henüz doğrulanmadı. Güncellemek için aşağıdan bir seçenek belirleyin.",
     "credit_overage_intro": "İzin verildiğinde uygulamalar, planın kullanım sınırı dolduktan sonra hesabın kredi bakiyesini harcayarak çalışmaya devam edebilir.",
     "credit_overage_scope_note": "Bu ChatGPT planını kullanma izni olan tüm uygulamalar için geçerlidir.",
     "credit_overage_shared_note": "Bu paneldeki {{total}} kimlik bilgisi bu hesap ayarını paylaşır.",
@@ -627,6 +643,17 @@
     "load_failed": "Kota Sorgulanamadı: {{message}}",
     "empty_title": "Devin Kimlik Bilgisi Yok",
     "empty_desc": "Kotayı Sormak için Bir Devin Kimlik Dosyası Yükle veya Arka Uç CLI ile Giriş Yap."
+  },
+  "copilot_quota": {
+    "title": "GitHub Copilot Kotası",
+    "empty_title": "GitHub Copilot Kimlik Bilgisi Yok",
+    "empty_desc": "Kotayı Sormak için GitHub Copilot OAuth ile Giriş Yap veya Bir GitHub Copilot Kimlik Dosyası Yükle.",
+    "idle": "GitHub Copilot Kotasını Sormak için Tıkla",
+    "loading": "GitHub Copilot Kotası Sorgulanıyor…",
+    "load_failed": "Kota Sorgulanamadı: {{message}}",
+    "remaining": "%{{percent}} Kaldı",
+    "premium": "Aylık kota",
+    "unavailable": "Kota alınamadı. Copilot kimlik bilgilerini kontrol edip tekrar deneyin."
   },
   "meta_quota": {
     "title": "Muse (Meta) Kotası",
@@ -1172,6 +1199,7 @@
     "source_changes_before_visual": "Görsel Moda Geçmeden Önce Kaydedilmemiş Kaynak Düzenlemelerini Kaydet veya At.",
     "precise_save_incomplete": "Kesin Kayıt Bitmedi. Bazı Değişiklikler Uygulanmış Olabilir. Taslağın Korundu. Kalan Sunucu Farklarını Görmek için Yeniden Kaydet.",
     "unsafe_yaml_structure": "Görsel düzenleyici, diğer YAML ayarlarını etkilemeden {{path}} alanını değiştiremiyor. Taslağınız korundu. Bu değişikliği kaynak düzenleyicide yapın.",
+    "sensitive_word_comments": "{{path}} görsel modda kaydedilirse YAML yorumları silinir. Taslağınız korundu. Yorumları kaybetmeden gözden geçirip kaydetmek için kaynak düzenleyicisine geçin.",
     "concurrent_list_conflict": "Taslak Tabanından Sonra Sunucu Listesi {{path}} Değişti. Bu Değişikliklerin Üzerine Yazmamak için Kayıt Engellendi. Taslağın Korundu. Düzenlemelerini Not Et, Sonra Yapılandırmayı Yeniden Yükle ve Uzlaştır.",
     "precise_save_recovery_required": "Kayıt Sonucu Geri Okunamadı. Düzenleme Duraklatıldı. Taslak Tabanını Kurtarmak için Yeniden Kaydet veya Yapılandırmayı Yeniden Yükle.",
     "visual_mode_latest_yaml_invalid": "En Son Sunucu Yapılandırması Geçersiz YAML İçeriyor. Görsel Değişiklikleri Kaydetmeden Önce Kaynak Modda İncele: {{message}}",
@@ -1189,6 +1217,10 @@
     },
     "visual": {
       "serverExtras": {
+        "serverId": {
+          "label": "Dağıtım kimliği",
+          "hint": "Bu dağıtımın sabit UUID değeri. Boş kaydedilirse yeni bir kimlik oluşturulur."
+        },
         "trustedProxies": {
           "label": "Güvenilen Proxy'ler",
           "hint": "IP Adresleri veya CIDR Değerleri. Boş, İletilen Üst Bilgilere Güvenilmediği Anlamına Gelir. Tüm Adres Aralıklarına Güvenmek İstemci IP Sahteciliği Riski Doğurur. Arka Uç Yeniden Başlatması Gerekir."
@@ -1225,6 +1257,11 @@
         "discoveryHint": "Çoklu Yayını Destekleyen Fiziksel Arayüzler ve Geri Döngü Olmayan Bir Dinleyici Gerekir. Docker Genellikle Host Ağı İster. Erişilebilirlik Garanti Değildir."
       },
       "additions": {
+        "oauthErrorRules": {
+          "label": "OAuth istek hata kuralları",
+          "hint": "Her OAuth kanalı için üst sunucu hatalarını sırayla eşleştirerek başka kimlik bilgilerine geçişi ve beklemeyi yönetin.",
+          "channel": "OAuth kanalı (eklenti kanalı da girilebilir)"
+        },
         "oauthTitle": "OAuth Sağlayıcı Davranışı",
         "oauthHint": "Bu Sağlayıcı Ayarları Yalnızca OAuth/Dosya Destekli Kimlik Bilgilerine Uygulanır. API Anahtarı Kimlik Bilgilerine Değil.",
         "claudeTitle": "Claude",
@@ -1309,7 +1346,7 @@
         },
         "antigravityConnectionPoolMaxIdleConnsPerHost": {
           "label": "Ana Makine Başına En Fazla Boşta Bağlantı",
-          "hint": "Kimlik Bilgisi Başına Her Yukarı Akış Ana Makinesi için Tutulan En Fazla Boşta Bağlantı. Varsayılan: 2. Üst Sınır 100. Sıfır, Go Varsayılanı 2 Değerini Kullanır. Negatif Değer Kısa Ömürlü Bağlantılara Geçirir."
+          "hint": "Kimlik bilgisi başına her üst sunucu için en fazla boşta bağlantı sayısı. Boş bırakılırsa varsayılan 2 kullanılır. Üst sınır 100’dür. Sıfır veya negatif değer kısa süreli bağlantı kullanır."
         },
         "xaiInjectXSearch": {
           "label": "x_search Ekle",
@@ -1634,6 +1671,8 @@
         "boolean_false": "false"
       },
       "validation": {
+        "invalid_server_id": "Tire içeren ve sıfır olmayan bir UUID girin.",
+        "invalid_oauth_error_rules": "“{{channel}}” kanalındaki {{number}} numaralı kuralın durum kodunu, eşleşmelerini ve eylemini kontrol edin.",
         "invalid_trusted_proxies": "Her Güvenilen Proxy Geçerli Bir IP Adresi veya CIDR Olmalıdır.",
         "invalid_discovery_service_type": "_name._tcp Kullan: Ad 1–15 Harf, Rakam veya Tire Olmalı. Başta veya Sonda Tire Olmamalı.",
         "validation_blocked": "Kaydetmeden Önce Doğrulama Hatalarını Düzelt",
@@ -1653,7 +1692,12 @@
         "payload_invalid_number": "Geçerli Bir Sayı Gir",
         "payload_invalid_boolean": "true veya false Seç",
         "payload_invalid_json": "Geçerli JSON Gir",
-        "invalid_catalog_source": "Bir http(s) URL'si veya Mutlak Dosya Yolu Gir"
+        "invalid_catalog_source": "Bir http(s) URL'si veya Mutlak Dosya Yolu Gir",
+        "payload_replace_invalid_target": "Hedef rol user, system veya developer olmalıdır.",
+        "payload_replace_invalid_positions": "Seçili rolün tüm mesajlarını seçin veya pozitif tam sayılardan oluşan boş olmayan bir konum listesi girin. İkisini birden seçmeyin.",
+        "payload_replace_invalid_paths": "En az bir boş olmayan JSON yolu girin. Yollar rol, all veya positions ile birlikte kullanılamaz.",
+        "payload_replace_invalid_models": "Adı boş olmayan ve koşulları geçerli en az bir model ekleyin.",
+        "payload_replace_invalid_replacements": "En az bir geçerli değiştirme ekleyin. Düz metin kaynağı boş olamaz; düzenli ifadeler Go RE2 kullanır. Boş değiştirme metni eşleşmeyi siler."
       },
       "common": {
         "edit": "Düzenle",
@@ -1661,6 +1705,30 @@
         "cancel": "İptal",
         "update": "Güncelle",
         "add": "Ekle"
+      },
+      "payload_replace": {
+        "title": "Payload metin değiştirmeleri",
+        "description": "Geçersiz kılmalardan sonra ve filtrelerden önce uygulanır. Mevcut dizeler listedeki sırayla değiştirilir.",
+        "target": "Kapsam",
+        "replacements": "Değiştirmeler",
+        "target_all": "Bu rolün tüm mesajları",
+        "target_positions": "Mesaj konumları",
+        "target_hint": "Son sağlayıcı yükündeki seçili rolün mesajları 1’den başlayarak sayılır. Düzenlenebilir metni olmayanlar da sayılır. Konumları virgülle ayırın.",
+        "from": "Kaynak metin",
+        "to": "Yerine yazılacak metin (boş bırakılırsa silinir)",
+        "add_replacement": "Değiştirme ekle",
+        "move_up": "Yukarı taşı",
+        "move_down": "Aşağı taşı",
+        "reset_invalid": "Geçersiz kuralı sıfırla",
+        "invalid_hint": "Bu kural desteklenmeyen veya hatalı biçimlendirilmiş değerler içeriyor. Düzenlemeden önce YAML içinde düzeltin veya kuralı sıfırlayın.",
+        "target_selector": "Hedef türü",
+        "target_paths": "JSON yolları",
+        "paths_hint": "Yollar, sağlayıcıya gönderilen yükün köküne göredir. Eksik veya dize olmayan değerler atlanır.",
+        "from_or_pattern": "Kaynak metin veya desen",
+        "replacement_type": "Değiştirme türü",
+        "literal": "Düz metin",
+        "regex": "Düzenli ifade (RE2)",
+        "pattern": "RE2 deseni"
       }
     }
   },
@@ -1691,6 +1759,7 @@
     "upcoming_empty": "Bu aralık için yaklaşan sıfırlama yok.",
     "upcoming_show_all": "{{count}} sıfırlamanın tümünü göster",
     "upcoming_show_less": "Daha az sıfırlama göster",
+    "open_verification_link": "Doğrulama bağlantısını aç",
     "search_label": "Hesap Ara",
     "search_placeholder": "Dosya Adına veya E-postaya Göre Ara",
     "search_empty_title": "Eşleşen Hesap Yok",
@@ -1699,7 +1768,7 @@
     "retry": "Yeniden dene",
     "title": "Kota",
     "description": "Antigravity, Codex, Claude, Kimi ve xAI Kimlik Bilgileri için OAuth Kota Durumunu İzle.",
-    "refresh_all_credentials": "Tüm kotaları yenile",
+    "refresh_page_quotas": "Bu Sayfadaki Kotaları Yenile",
     "sort_label": "Sırala",
     "sort_default": "Varsayılan",
     "sort_soonest": "En Yakın Toparlanma",
@@ -2007,6 +2076,7 @@
     "title": "Hakkında",
     "about_title": "CLIProxyAPI Yönetim Merkezi",
     "models_title": "Kullanılabilir Modeller",
+    "models_desc": "“Listeyi yenile”ye tıklayarak güncel kullanılabilir modelleri görüntüleyin. Yeni bir model görünmüyorsa “Model kataloğunu güncelle”yi deneyin.",
     "models_loading": "Kullanılabilir Modeller Yükleniyor...",
     "models_empty": "/models Hiçbir Model Döndürmedi",
     "models_error": "Model Listesi Yüklenemedi",
@@ -2028,7 +2098,13 @@
     "clear_login_desc": "Yerel Olarak Kaydedilen Giriş Verisini Temizle ve Oturumu Kapat.",
     "clear_login_button": "Giriş Verisini Temizle",
     "clear_login_confirm": "Yerel Giriş Verisi Temizlensin ve Oturum Şimdi Kapatılsın Mı?",
-    "models_catalog_sources_link": "Katalog kaynakları"
+    "models_catalog_sources_link": "Katalog kaynakları",
+    "models_refresh_button": "Listeyi yenile",
+    "models_refresh_success": "Kullanılabilir model listesi yenilendi: {{count}}.",
+    "models_catalog_refresh_button": "Model kataloğunu güncelle",
+    "models_catalog_refresh_hint": "En son model bilgilerini almak için tüm kullanıcıların paylaştığı model kataloğunu güncelleyin.",
+    "models_catalog_refresh_success": "Model kataloğu güncellendi.",
+    "models_catalog_refresh_failed": "Model kataloğu güncellenemedi"
   },
   "notification": {
     "save_failed": "Kaydedilemedi",
@@ -2484,7 +2560,22 @@
     "ineligible": "Bu Hesap Uygun Değil.",
     "unavailable": "Sıfırlamalar Şu Anda Kullanılamaz.",
     "rate_limited": "İstek Hızı Sınırlandı.",
-    "auth_error": "Yetkilendirme Reddedildi."
+    "auth_error": "Yetkilendirme Reddedildi.",
+    "kind_weekly": "Haftalık sıfırlama",
+    "kind_session": "5 saatlik sıfırlama",
+    "kind_full": "Tam sıfırlama",
+    "kind_fable": "Fable sıfırlaması",
+    "kind_unknown": "Sıfırlama hakkı",
+    "selected_grant": "Seçilen sıfırlama: {{kind}} · {{label}}",
+    "redeem_grant": "{{kind}} kullan · {{label}}",
+    "retry_grant": "{{kind}} yeniden dene · {{label}}",
+    "no_usage": "Sıfırlanacak Fable kullanımı yok.",
+    "fable_hint": "Fable kotasını doldurur ve kullandığı payı haftalık kotaya geri verir. Diğer haftalık kullanım değişmez.",
+    "exact_grant_hint": "Yalnızca bu sıfırlama hakkını kullanır.",
+    "choose_grant": "Sıfırlama hakkı seçin",
+    "no_grants": "Kullanılabilir sıfırlama hakkı yok.",
+    "grant_expiry": "Son kullanma: {{date}}",
+    "grant_unavailable": "Şu anda kullanılamıyor."
   },
   "siwc": {
     "title": "SIWC Bağla",
@@ -2520,5 +2611,29 @@
     "error": "Bağlama Başarısız Oldu. Lütfen Yeniden Başla.",
     "unsupported": "Bu Arka Uç SIWC Bağlamayı Desteklemiyor.",
     "expired": "Bağlama Oturumunun Süresi Doldu. Lütfen Yeniden Başla."
+  },
+  "sensitive_replacements": {
+    "literal_title": "Düz metin değiştirmeleri",
+    "pattern_title": "Düzenli ifade değiştirmeleri",
+    "group_title": "Hassas metin değiştirme",
+    "literal_hint": "Düz metni boş olan satırlar taslakta kalır ve kaydedilmez.",
+    "pattern_hint": "Kurallar Go RE2 sözdizimiyle sırayla çalışır; desenlerde ileri/geri bakış ve geri başvurular desteklenmez. Sunucu geçersiz veya boş desenleri atar.",
+    "literal_key": "Düz metin",
+    "replacement": "Değiştirme metni",
+    "replacement_placeholder": "Eşleşmeyi silmek için boş bırakın",
+    "pattern": "Desen",
+    "duplicate_key": "Yinelenen anahtar. Yinelenen anahtarlar düzeltilene kadar düz metin değişiklikleri uygulanmaz.",
+    "add_literal": "Düz metin değiştirmesi ekle",
+    "add_pattern": "Regex kuralı ekle",
+    "empty_literal": "Henüz düz metin değiştirmesi yok.",
+    "empty_pattern": "Henüz regex kuralı yok.",
+    "literal_key_row": "Düz metin, satır {{row}}",
+    "literal_value_row": "Düz metin değiştirmesi, satır {{row}}",
+    "pattern_row": "Regex deseni, satır {{row}}",
+    "pattern_value_row": "Regex değiştirmesi, satır {{row}}",
+    "remove_literal": "{{row}}. düz metin satırını sil",
+    "remove_pattern": "{{row}}. regex satırını sil",
+    "move_up": "{{row}}. regex satırını yukarı taşı",
+    "move_down": "{{row}}. regex satırını aşağı taşı"
   }
 }

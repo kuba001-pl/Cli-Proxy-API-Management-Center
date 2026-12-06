@@ -2,6 +2,7 @@
  * Auth files and OAuth excluded-model API
  */
 
+import { normalizeCredentialRecovery } from './credentialRecovery';
 import { apiClient } from './client';
 import { getConfigValue, guardConfigConnection } from './configValue';
 import { isRecord } from '@/utils/helpers';
@@ -314,6 +315,7 @@ const normalizeAuthFileEntry = (
 
   return {
     ...entry,
+    recovery: normalizeCredentialRecovery(entry),
     siwcBindSupported: entry.siwc_bind_supported === true,
     useSiwc: entry.use_siwc === true,
     siwcBound: entry.siwc_bound === true,
@@ -451,6 +453,9 @@ export const normalizeOauthModelAlias = (
         const forceMappingValue = entry['force-mapping'] ?? entry.forceMapping;
         const normalizedEntry: OAuthModelAliasEntry = { name, alias };
         if (fork) normalizedEntry.fork = true;
+        const displayName = entry['display-name'] ?? entry.displayName;
+        if (typeof displayName === 'string') normalizedEntry.displayName = displayName;
+        if (typeof entry.openapi === 'boolean') normalizedEntry.openapi = entry.openapi;
         if (typeof forceMappingValue === 'boolean') {
           normalizedEntry.forceMapping = forceMappingValue;
         }
@@ -482,6 +487,8 @@ export const serializeOauthModelAliases = (
       alias: entry.alias,
     };
     if (entry.fork) payload.fork = true;
+    if (entry.displayName !== undefined) payload['display-name'] = entry.displayName;
+    if (entry.openapi !== undefined) payload.openapi = entry.openapi;
     if (typeof entry.forceMapping === 'boolean') {
       payload['force-mapping'] = entry.forceMapping;
     }

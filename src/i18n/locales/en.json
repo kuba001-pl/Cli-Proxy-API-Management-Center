@@ -1,4 +1,12 @@
 {
+  "recovery": {
+    "sign_in": "Sign in again",
+    "sign_in_required": "Sign-in required",
+    "expired_sign_in_required": "Expired; sign in again",
+    "wrongCallback": "Paste the callback URL from this sign-in attempt.",
+    "sign_in_hint": "Sign in with the same account here. Signing in on another machine or client does not update this proxy.",
+    "signed_in": "Signed in again"
+  },
   "common": {
     "login": "Login",
     "logout": "Logout",
@@ -17,6 +25,8 @@
     "success": "Success",
     "error": "Error",
     "info": "Info",
+    "more_info": "More information",
+    "more_info_about": "More information about {{label}}",
     "warning": "Warning",
     "loading": "Loading...",
     "connecting": "Connecting...",
@@ -442,7 +452,11 @@
     "reload_list": "Reload files",
     "quota_refresh_hint": "Refresh quota only for this credential",
     "quota_refresh_success": "Quota refreshed for \"{{name}}\"",
-    "quota_refresh_failed": "Failed to refresh quota for \"{{name}}\": {{message}}"
+    "quota_refresh_failed": "Failed to refresh quota for \"{{name}}\": {{message}}",
+    "sync_catalog_button": "Sync model catalog",
+    "sync_catalog_success": "Model catalog synced. Updated providers: {{providers}}",
+    "sync_catalog_unchanged": "Model catalog synced. No changes.",
+    "sync_catalog_failed": "Failed to sync model catalog"
   },
   "antigravity_subscription": {
     "plan_unknown": "Unknown",
@@ -452,6 +466,7 @@
     "plan_ultra_lite": "Ultra Lite"
   },
   "antigravity_quota": {
+    "verify_account": "Verify your account to continue.",
     "title": "Antigravity Quota",
     "empty_title": "No Antigravity Auth Files",
     "empty_desc": "Upload an Antigravity credential to view remaining quota.",
@@ -515,10 +530,9 @@
     "cloud_session_credits": "Cloud session credits",
     "extra_usage_label": "Extra Usage",
     "extra_usage_enabled": "Enabled",
-    "extra_usage_disabled": "Disabled",
+    "extra_usage_disabled": "Not enabled",
     "usage_spent_limit": "Spent {{spent}} / Limit {{limit}}",
     "usage_utilization": "{{percent}}% used",
-    "extra_usage_user_disabled": "Disabled by user",
     "extra_usage_spend_limit_reached": "Spending limit reached",
     "extra_usage_disabled_reason": "Reason: {{reason}}",
     "dollar_balance_remaining": "{{amount}} remaining",
@@ -562,14 +576,17 @@
     "credit_unlimited": "Unlimited",
     "reset_credits_label": "Manual resets",
     "reset_credits_expiry_label": "Manual reset expiry ({{timezone}})",
+    "reset_credit_select": "Choose a manual reset",
+    "reset_credit_hint": "Consumes the selected manual reset to reset the Codex quota for \"{{name}}\". Expiry times are local.",
+    "reset_credit_unavailable": "This manual reset is no longer available. Refresh the quota before trying again.",
     "reset_credit_number": "Reset {{index}}",
     "reset_credits_expiry_failed": "Failed to load manual reset expiry: {{message}}",
     "reset_credits_invalid_payload": "Invalid manual reset expiry response",
     "reset_button": "Reset quota",
     "reset_confirm_title": "Reset Codex quota",
-    "reset_confirm_message": "This will consume 1 manual reset to reset the Codex quota for \"{{name}}\". Continue?",
     "reset_confirm_button": "Reset quota",
     "reset_not_confirmed": "Quota reset was not confirmed. Refresh the quota before trying again.",
+    "reset_refresh_failed": "Quota was reset, but the updated balance could not be read. Refresh the quota; do not redeem another reset.",
     "reset_cooldown_failed": "Quota was reset, but the gateway cooldown could not be cleared. On the original connection, use Clear cooldown on the credential page; do not redeem another reset.",
     "reset_success": "Reset Codex quota for \"{{name}}\"",
     "reset_failed": "Failed to reset Codex quota for \"{{name}}\": {{message}}",
@@ -592,7 +609,6 @@
     "credit_overage_dialog_title": "Use credits after the usage limit",
     "credit_overage_account": "Account",
     "credit_overage_current": "Setting status",
-    "credit_overage_unknown_hint": "This setting has not been confirmed. Choose an option below to update it.",
     "credit_overage_intro": "Allowing this lets apps continue after the plan’s usage limit by spending the account’s credit balance.",
     "credit_overage_scope_note": "Applies to all apps authorized to use this ChatGPT plan.",
     "credit_overage_shared_note": "{{total}} credentials in this panel share this account setting.",
@@ -627,6 +643,17 @@
     "load_failed": "Failed to query quota: {{message}}",
     "empty_title": "No Devin credentials",
     "empty_desc": "Upload a Devin credential file or sign in using the backend CLI to query quota."
+  },
+  "copilot_quota": {
+    "title": "GitHub Copilot Quota",
+    "empty_title": "No GitHub Copilot credentials",
+    "empty_desc": "Sign in with GitHub Copilot OAuth or upload a GitHub Copilot credential file to query quota.",
+    "idle": "Click to query GitHub Copilot quota",
+    "loading": "Querying GitHub Copilot quota…",
+    "load_failed": "Failed to query quota: {{message}}",
+    "remaining": "{{percent}}% remaining",
+    "premium": "Monthly quota",
+    "unavailable": "Quota unavailable. Check the Copilot credential and try again."
   },
   "meta_quota": {
     "title": "Muse (Meta) Quota",
@@ -1172,6 +1199,7 @@
     "source_changes_before_visual": "Save or discard your unsaved source edits before switching to visual mode.",
     "precise_save_incomplete": "The precise save did not finish; some changes may already be applied. Your draft is retained. Save again to review the remaining server differences.",
     "unsafe_yaml_structure": "The visual editor cannot safely change {{path}} without altering other YAML settings. Your draft is retained. Make this change in the source editor instead.",
+    "sensitive_word_comments": "Saving {{path}} in visual mode would remove YAML comments. Your draft is retained. Switch to the source editor to review and save it with the comments intact.",
     "concurrent_list_conflict": "The server list {{path}} changed after your draft baseline. Saving was blocked to avoid overwriting those changes. Your draft is retained; note your edits, then reload the configuration and reconcile them.",
     "precise_save_recovery_required": "Could not read back the save result. Editing is paused. Save again to recover the draft baseline, or reload the configuration.",
     "visual_mode_latest_yaml_invalid": "The latest server configuration contains invalid YAML. Review it in source mode before saving visual changes: {{message}}",
@@ -1189,6 +1217,10 @@
     },
     "visual": {
       "serverExtras": {
+        "serverId": {
+          "label": "Deployment ID",
+          "hint": "Stable UUID for this deployment. Saving an empty value generates a new ID."
+        },
         "trustedProxies": {
           "label": "Trusted proxies",
           "hint": "IP addresses or CIDRs; empty means forwarded headers are not trusted. Trusting all-address ranges risks client IP spoofing. Requires a backend restart."
@@ -1225,6 +1257,11 @@
         "discoveryHint": "Requires multicast-capable physical interfaces and a non-loopback listener. Docker usually needs host networking; reachability is not guaranteed."
       },
       "additions": {
+        "oauthErrorRules": {
+          "label": "OAuth request error rules",
+          "hint": "Match upstream errors in order for each OAuth channel to control credential failover and cooldown.",
+          "channel": "OAuth channel (or enter a plugin channel)"
+        },
         "oauthTitle": "OAuth provider behavior",
         "oauthHint": "These provider settings apply only to OAuth/file-backed credentials, not API-key credentials.",
         "claudeTitle": "Claude",
@@ -1309,7 +1346,7 @@
         },
         "antigravityConnectionPoolMaxIdleConnsPerHost": {
           "label": "Maximum idle connections per host",
-          "hint": "Maximum idle connections retained per upstream host per credential. Default: 2; capped at 100. Zero uses Go's default of 2; a negative value switches to short-lived connections."
+          "hint": "Maximum idle connections per upstream host per credential. Leave blank for the default of 2. The limit is 100. Zero or a negative value uses short-lived connections."
         },
         "xaiInjectXSearch": {
           "label": "Inject x_search",
@@ -1634,6 +1671,8 @@
         "boolean_false": "false"
       },
       "validation": {
+        "invalid_server_id": "Enter a nonzero UUID with hyphens.",
+        "invalid_oauth_error_rules": "Check the status, matches and action for rule {{number}} in “{{channel}}”.",
         "invalid_trusted_proxies": "Each trusted proxy must be a valid IP address or CIDR.",
         "invalid_discovery_service_type": "Use _name._tcp: name must be 1–15 letters, digits or hyphens, with no leading or trailing hyphen.",
         "validation_blocked": "Fix validation errors before saving",
@@ -1653,7 +1692,12 @@
         "payload_invalid_number": "Enter a valid number",
         "payload_invalid_boolean": "Choose true or false",
         "payload_invalid_json": "Enter valid JSON",
-        "invalid_catalog_source": "Enter an http(s) URL or an absolute file path."
+        "invalid_catalog_source": "Enter an http(s) URL or an absolute file path.",
+        "payload_replace_invalid_target": "Use user, system, or developer as the target role.",
+        "payload_replace_invalid_positions": "Choose all messages of the selected role or enter a non-empty list of positive integer positions, not both.",
+        "payload_replace_invalid_paths": "Enter at least one non-blank JSON path. Paths cannot be combined with a role, all, or positions.",
+        "payload_replace_invalid_models": "Add at least one model with a non-empty name and valid conditions.",
+        "payload_replace_invalid_replacements": "Add at least one valid replacement. Literal sources cannot be empty. Regex uses Go RE2; an empty replacement deletes the matched text."
       },
       "common": {
         "edit": "Edit",
@@ -1661,6 +1705,30 @@
         "cancel": "Cancel",
         "update": "Update",
         "add": "Add"
+      },
+      "payload_replace": {
+        "title": "Payload text replacements",
+        "description": "Runs after overrides and before filters. Replacements run in order on existing strings.",
+        "target": "Scope",
+        "replacements": "Replacements",
+        "target_all": "All messages of this role",
+        "target_positions": "Message positions",
+        "target_hint": "Positions start at 1 and count all messages of the selected role in the final upstream payload, including messages without editable text. Separate positions with commas.",
+        "from": "Source text",
+        "to": "Replacement text (empty deletes)",
+        "add_replacement": "Add replacement",
+        "move_up": "Move up",
+        "move_down": "Move down",
+        "reset_invalid": "Reset invalid rule",
+        "invalid_hint": "This rule contains unsupported or malformed values. Fix it in YAML or reset it before editing.",
+        "target_selector": "Target type",
+        "target_paths": "JSON paths",
+        "paths_hint": "Paths are relative to the upstream payload root. Missing or non-string values are skipped.",
+        "from_or_pattern": "Source text or pattern",
+        "replacement_type": "Replacement type",
+        "literal": "Literal",
+        "regex": "Regex (RE2)",
+        "pattern": "RE2 pattern"
       }
     }
   },
@@ -1691,6 +1759,7 @@
     "upcoming_empty": "No upcoming resets for this window.",
     "upcoming_show_all": "Show all {{count}} resets",
     "upcoming_show_less": "Show fewer resets",
+    "open_verification_link": "Open verification link",
     "search_label": "Search accounts",
     "search_placeholder": "Search by filename or email",
     "search_empty_title": "No matching accounts",
@@ -1699,7 +1768,7 @@
     "retry": "Retry",
     "title": "Quota",
     "description": "Monitor OAuth quota status for Antigravity, Codex, Claude, Kimi, and xAI credentials.",
-    "refresh_all_credentials": "Refresh all quotas",
+    "refresh_page_quotas": "Refresh quotas on this page",
     "sort_label": "Sort",
     "sort_default": "Default",
     "sort_soonest": "Soonest recovery",
@@ -2007,6 +2076,7 @@
     "title": "About",
     "about_title": "CLI Proxy API Management Center",
     "models_title": "Available Models",
+    "models_desc": "Click “Refresh list” to see the latest available models. If a new model is missing, try “Update model catalog”.",
     "models_loading": "Loading available models...",
     "models_empty": "No models returned by /models",
     "models_error": "Failed to load model list",
@@ -2028,7 +2098,13 @@
     "clear_login_desc": "Clear locally saved login data and sign out.",
     "clear_login_button": "Clear login data",
     "clear_login_confirm": "Clear local login data and sign out now?",
-    "models_catalog_sources_link": "Catalog sources"
+    "models_catalog_sources_link": "Catalog sources",
+    "models_refresh_button": "Refresh list",
+    "models_refresh_success": "Available models refreshed: {{count}}.",
+    "models_catalog_refresh_button": "Update model catalog",
+    "models_catalog_refresh_hint": "Update the shared model catalog to get the latest model information.",
+    "models_catalog_refresh_success": "Model catalog updated.",
+    "models_catalog_refresh_failed": "Model catalog update failed"
   },
   "notification": {
     "save_failed": "Save failed",
@@ -2484,7 +2560,22 @@
     "ineligible": "This account is not eligible.",
     "unavailable": "Resets are currently unavailable.",
     "rate_limited": "Request rate limited.",
-    "auth_error": "Authorization was refused."
+    "auth_error": "Authorization was refused.",
+    "kind_weekly": "Weekly reset",
+    "kind_session": "5-hour reset",
+    "kind_full": "Full reset",
+    "kind_fable": "Fable reset",
+    "kind_unknown": "Reset grant",
+    "selected_grant": "Selected reset: {{kind}} · {{label}}",
+    "redeem_grant": "Redeem {{kind}} · {{label}}",
+    "retry_grant": "Retry {{kind}} · {{label}}",
+    "no_usage": "No Fable usage to reset.",
+    "fable_hint": "Refills Fable and returns its share to your weekly allowance. Other weekly usage stays unchanged.",
+    "exact_grant_hint": "Uses exactly this reset grant.",
+    "choose_grant": "Choose a reset grant",
+    "no_grants": "No reset grants available.",
+    "grant_expiry": "Expires: {{date}}",
+    "grant_unavailable": "Currently unavailable."
   },
   "siwc": {
     "title": "Bind SIWC",
@@ -2520,5 +2611,29 @@
     "error": "Binding failed. Please start over.",
     "unsupported": "This backend does not support SIWC binding.",
     "expired": "The binding session expired. Please start over."
+  },
+  "sensitive_replacements": {
+    "literal_title": "Literal replacements",
+    "pattern_title": "Regular expression replacements",
+    "group_title": "Sensitive text replacement",
+    "literal_hint": "Rows without literal text stay in the draft and are not saved.",
+    "pattern_hint": "Rules run in order using Go RE2 syntax; lookaround and backreferences in patterns are not supported. The backend discards invalid or blank patterns.",
+    "literal_key": "Literal text",
+    "replacement": "Replacement",
+    "replacement_placeholder": "Leave empty to delete the match",
+    "pattern": "Pattern",
+    "duplicate_key": "Duplicate key. Literal changes are not applied until duplicate keys are resolved.",
+    "add_literal": "Add literal replacement",
+    "add_pattern": "Add regex rule",
+    "empty_literal": "No literal replacements yet.",
+    "empty_pattern": "No regex rules yet.",
+    "literal_key_row": "Literal text, row {{row}}",
+    "literal_value_row": "Literal replacement, row {{row}}",
+    "pattern_row": "Regex pattern, row {{row}}",
+    "pattern_value_row": "Regex replacement, row {{row}}",
+    "remove_literal": "Remove literal row {{row}}",
+    "remove_pattern": "Remove regex row {{row}}",
+    "move_up": "Move regex row {{row}} up",
+    "move_down": "Move regex row {{row}} down"
   }
 }

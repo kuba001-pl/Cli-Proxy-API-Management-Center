@@ -8,7 +8,7 @@ export type QuotaHeaderProps = {
   attentionCount: number;
   refreshing: boolean;
   disableControls: boolean;
-  onRefreshAll: () => void;
+  onRefreshPage: () => void;
   /** The credential list failed to load: counts are unknown, not zero. */
   countsUnavailable?: boolean;
 };
@@ -20,7 +20,7 @@ export function QuotaHeader(props: QuotaHeaderProps) {
     attentionCount,
     refreshing,
     disableControls,
-    onRefreshAll,
+    onRefreshPage,
     countsUnavailable = false,
   } = props;
   const { t } = useTranslation();
@@ -44,14 +44,14 @@ export function QuotaHeader(props: QuotaHeaderProps) {
         <button
           type="button"
           className={`btn btn-primary ${styles.primaryAction}`}
-          onClick={onRefreshAll}
+          onClick={onRefreshPage}
           disabled={disableControls || refreshing}
         >
           <IconRefreshCw size={14} className={refreshing ? styles.spinning : undefined} />
-          {/* Before anything has been read this loads; afterwards it re-reads every quota. */}
+          {/* Before anything has been read this loads; afterwards it re-reads the current page. */}
           {loadedCount === 0 && attentionCount === 0
             ? t('quota_management.load_all')
-            : t('quota_management.refresh_all_credentials')}
+            : t('quota_management.refresh_page_quotas')}
         </button>
       </div>
     </header>

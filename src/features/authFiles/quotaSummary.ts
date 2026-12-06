@@ -2,6 +2,7 @@ import type {
   AntigravityQuotaState,
   ClaudeQuotaState,
   CodexQuotaState,
+  CopilotQuotaState,
   DevinQuotaState,
   KimiQuotaState,
   MetaQuotaState,
@@ -11,6 +12,7 @@ export type AuthFileCachedQuota =
   | AntigravityQuotaState
   | ClaudeQuotaState
   | CodexQuotaState
+  | CopilotQuotaState
   | DevinQuotaState
   | KimiQuotaState
   | MetaQuotaState
@@ -76,23 +78,27 @@ export function summarizeAuthFileQuota(
         add((1 - row.used / row.limit) * 100, row.label ?? row.id, row.labelKey, row.labelParams);
     });
   if ('data' in quota && quota.data) {
-    plan = quota.data.planName ?? null;
-    quota.data.windows.forEach((window) => {
-      if (window.usedPercent !== null) {
-        const duration = window.id === 'window' ? window.durationMinutes : undefined;
-        const labelKey = duration
-          ? duration % 60 === 0
-            ? 'meta_quota.window_duration_hours'
-            : 'meta_quota.window_duration'
-          : `meta_quota.${window.id}`;
-        const labelParams: Record<string, string | number> | undefined = duration
-          ? duration % 60 === 0
-            ? { hours: duration / 60 }
-            : { minutes: duration }
-          : undefined;
-        add(100 - window.usedPercent, window.id, labelKey, labelParams);
-      }
-    });
+    if ('windows' in quota.data) {
+      plan = quota.data.planName ?? null;
+      quota.data.windows.forEach((window) => {
+        if (window.usedPercent !== null) {
+          const duration = window.id === 'window' ? window.durationMinutes : undefined;
+          const labelKey = duration
+            ? duration % 60 === 0
+              ? 'meta_quota.window_duration_hours'
+              : 'meta_quota.window_duration'
+            : `meta_quota.${window.id}`;
+          const labelParams: Record<string, string | number> | undefined = duration
+            ? duration % 60 === 0
+              ? { hours: duration / 60 }
+              : { minutes: duration }
+            : undefined;
+          add(100 - window.usedPercent, window.id, labelKey, labelParams);
+        }
+      });
+    } else if ('percentRemaining' in quota.data) {
+      add(quota.data.percentRemaining, 'premium', 'copilot_quota.premium');
+    }
   }
   if ('billing' in quota && quota.billing) {
     plan = quota.billing.planLabel ?? quota.billing.planType ?? null;

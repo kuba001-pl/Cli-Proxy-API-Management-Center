@@ -1,5 +1,12 @@
-import { isMap as isYamlMap, parseDocument } from 'yaml';
-import { rebindModelsPath, sourceStringList } from './configYaml';
+import { isMap as isYamlMap, isSeq, parseDocument, visit } from 'yaml';
+import {
+  sourceStringList,
+  oauthRulesPath,
+  rebindModelsPath,
+  parseConfigDocument,
+  serializeConfigHead,
+  splitConfigStream,
+} from './configYaml';
 import { apiClient } from './client';
 
 export interface ConfigPatchPlan {
@@ -7,6 +14,8 @@ export interface ConfigPatchPlan {
   deletions: string[][];
   /** Explicit empty maps require PUT at that map, since DELETE prunes empty ancestors. */
   emptyMaps?: string[][];
+  /** Maps whose removed keys cannot be encoded as URL segments require whole-map PUT. */
+  replaceMaps?: Array<{ path: string[]; value: Record<string, unknown> }>;
 }
 
 const isMap = (value: unknown): value is Record<string, unknown> =>
@@ -19,7 +28,7 @@ const hasOwn = (value: object, key: string): boolean =>
 const record = (): Record<string, unknown> => Object.create(null);
 
 function parseConfig(source: string): Record<string, unknown> {
-  const doc = parseDocument(source, { intAsBigInt: true });
+  const doc = parseDocument(splitConfigStream(source).first, { intAsBigInt: true });
   if (doc.errors.length || doc.warnings.length) {
     throw new Error(`Invalid configuration YAML: ${[...doc.errors, ...doc.warnings][0].message}`);
   }
@@ -38,9 +47,14 @@ function parseConfig(source: string): Record<string, unknown> {
     active.add(value);
     try {
       if (Array.isArray(value)) {
-        // The backend decodes this list as []string, so keep each scalar's source text.
+        const oauthTerms =
+          path.length === 5 &&
+          path[0] === oauthRulesPath[0] &&
+          path[1] === oauthRulesPath[1] &&
+          typeof path[3] === 'number' &&
+          (path[4] === 'match' || path[4] === 'match-regexr');
         const models = path.length === 2 && rebindModelsPath.every((key, i) => path[i] === key);
-        return (models ? sourceStringList(doc, path, value) : value).map((item, i) =>
+        return (oauthTerms || models ? sourceStringList(doc, path, value) : value).map((item, i) =>
           convert(item, [...path, i])
         );
       }
@@ -76,21 +90,34 @@ function equal(a: unknown, b: unknown): boolean {
   return false;
 }
 
+function isSafeFieldSegment(key: string): boolean {
+  return (
+    Boolean(key) &&
+    key !== '.' &&
+    key !== '..' &&
+    !key.includes('/') &&
+    !key.includes('\\') &&
+    !Array.from(key).some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)
+  );
+}
+
+function allMapKeysSafe(value: Record<string, unknown>): boolean {
+  return Object.entries(value).every(
+    ([key, child]) => isSafeFieldSegment(key) && (!isMap(child) || allMapKeysSafe(child))
+  );
+}
+
+function hasDirectUnsafeRemovedKey(
+  old: Record<string, unknown>,
+  next: Record<string, unknown>
+): boolean {
+  return Object.keys(old).some((key) => !hasOwn(next, key) && !isSafeFieldSegment(key));
+}
+
 function fieldUrl(path: string[]): string {
   // Gin splits decoded paths on '/'; encoding a slash cannot make it a literal key.
   // Dot segments are normalized by URL clients before the request reaches the server.
-  if (
-    !path.length ||
-    path.some(
-      (key) =>
-        !key ||
-        key === '.' ||
-        key === '..' ||
-        key.includes('/') ||
-        key.includes('\\') ||
-        Array.from(key).some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)
-    )
-  ) {
+  if (!path.length || path.some((key) => !isSafeFieldSegment(key))) {
     throw new Error('Configuration field path cannot be safely represented');
   }
   return `/config/${path.map((key) => encodeURIComponent(key)).join('/')}`;
@@ -101,8 +128,9 @@ export function buildConfigPatch(beforeYaml: string, afterYaml: string): ConfigP
   const after = parseConfig(afterYaml);
   const deletions: string[][] = [];
   const emptyMaps: string[][] = [];
+  const replaceMaps: Array<{ path: string[]; value: Record<string, unknown> }> = [];
   function remove(value: unknown, path: string[]): void {
-    if (isMap(value) && Object.keys(value).length) {
+    if (isMap(value) && Object.keys(value).length && allMapKeysSafe(value)) {
       for (const key of Object.keys(value)) remove(value[key], [...path, key]);
     } else {
       fieldUrl(path);
@@ -124,6 +152,12 @@ export function buildConfigPatch(beforeYaml: string, afterYaml: string): ConfigP
           emptyMaps.push(target);
           continue;
         }
+        if (hasDirectUnsafeRemovedKey(old[key], next[key])) {
+          const target = [...path, key];
+          fieldUrl(target);
+          replaceMaps.push({ path: target, value: next[key] });
+          continue;
+        }
         const child = diff(old[key], next[key], [...path, key]);
         if (Object.keys(child).length) patch[key] = child;
       } else {
@@ -133,7 +167,13 @@ export function buildConfigPatch(beforeYaml: string, afterYaml: string): ConfigP
     return patch;
   }
   const patch = diff(before, after, []);
-  return { patch, deletions, ...(emptyMaps.length ? { emptyMaps } : {}) };
+  assertSensitiveWordCommentsPreserved(patch, afterYaml);
+  return {
+    patch,
+    deletions,
+    ...(emptyMaps.length ? { emptyMaps } : {}),
+    ...(replaceMaps.length ? { replaceMaps } : {}),
+  };
 }
 
 export class ConfigDraftConflictError extends Error {
@@ -141,14 +181,39 @@ export class ConfigDraftConflictError extends Error {
     readonly path: readonly string[],
     readonly reason:
       | 'concurrent_list_conflict'
-      | 'unsafe_yaml_structure' = 'concurrent_list_conflict'
+      | 'unsafe_yaml_structure'
+      | 'sensitive_word_comments' = 'concurrent_list_conflict'
   ) {
     super(
       reason === 'concurrent_list_conflict'
         ? `Configuration list changed concurrently: ${path.join('.')}`
-        : `Cannot safely edit YAML structure: ${path.join('.')}`
+        : reason === 'sensitive_word_comments'
+          ? `Saving this list as JSON would discard YAML comments: ${path.join('.')}`
+          : `Cannot safely edit YAML structure: ${path.join('.')}`
     );
     this.name = 'ConfigDraftConflictError';
+  }
+}
+
+/** A v8 JSON PATCH replaces the entire sequence. Only block comments that the draft retains. */
+function assertSensitiveWordCommentsPreserved(patch: Record<string, unknown>, yaml: string) {
+  const providers = isMap(patch.oauth) ? patch.oauth.providers : undefined;
+  if (!isMap(providers)) return;
+  let doc: ReturnType<typeof parseDocument> | undefined;
+  for (const provider of ['antigravity', 'devin']) {
+    const changes = providers[provider];
+    if (!isMap(changes) || !Array.isArray(changes['sensitive-words'])) continue;
+    const path = ['oauth', 'providers', provider, 'sensitive-words'];
+    doc ??= parseDocument(splitConfigStream(yaml).first);
+    const seq = doc.getIn(path, true);
+    if (!isSeq(seq)) continue;
+    visit(seq, {
+      Node: (_, node) => {
+        if (node.comment != null || node.commentBefore != null) {
+          throw new ConfigDraftConflictError(path, 'sensitive_word_comments');
+        }
+      },
+    });
   }
 }
 
@@ -205,7 +270,8 @@ export function rebaseConfigDraft(
   const plan = buildConfigPatch(beforeYaml, draftYaml);
   // Validate readback and reject ambiguous list mutations before advancing the baseline.
   assertConfigListsUnchanged(beforeYaml, draftYaml, latestYaml);
-  const doc = parseDocument(latestYaml);
+  const { first, tail } = splitConfigStream(latestYaml);
+  const doc = parseConfigDocument(first);
 
   const ensureParents = (path: string[]) => {
     for (let length = 1; length < path.length; length += 1) {
@@ -230,6 +296,10 @@ export function rebaseConfigDraft(
     ensureParents(path);
     doc.setIn(path, doc.createNode({}));
   }
+  for (const { path, value } of plan.replaceMaps ?? []) {
+    ensureParents(path);
+    doc.setIn(path, doc.createNode(value));
+  }
   for (const path of plan.deletions) {
     if (!doc.hasIn(path)) continue;
     doc.deleteIn(path);
@@ -241,14 +311,15 @@ export function rebaseConfigDraft(
       doc.deleteIn(parent);
     }
   }
-  return doc.toString({ indent: 2, lineWidth: 120, minContentWidth: 0 });
+  return serializeConfigHead(doc, first) + tail;
 }
 
 export function hasConfigPatchChanges(plan: ConfigPatchPlan): boolean {
   return (
     Object.keys(plan.patch).length > 0 ||
     plan.deletions.length > 0 ||
-    Boolean(plan.emptyMaps?.length)
+    Boolean(plan.emptyMaps?.length) ||
+    Boolean(plan.replaceMaps?.length)
   );
 }
 
@@ -264,6 +335,10 @@ export async function applyConfigPatch(
   // Validate every path before performing any mutations, including for caller-built plans.
   const urls = plan.deletions.map(fieldUrl);
   const emptyMapUrls = (plan.emptyMaps ?? []).map(fieldUrl);
+  const replaceMapEntries = (plan.replaceMaps ?? []).map(({ path, value }) => ({
+    url: fieldUrl(path),
+    value,
+  }));
   checkConnection();
   if (Object.keys(plan.patch).length) {
     try {
@@ -276,6 +351,14 @@ export async function applyConfigPatch(
     checkConnection();
     try {
       await apiClient.put(url, {});
+    } finally {
+      checkConnection();
+    }
+  }
+  for (const { url, value } of replaceMapEntries) {
+    checkConnection();
+    try {
+      await apiClient.put(url, value);
     } finally {
       checkConnection();
     }

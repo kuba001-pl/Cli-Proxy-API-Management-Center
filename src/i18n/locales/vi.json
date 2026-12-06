@@ -1,4 +1,12 @@
 {
+  "recovery": {
+    "sign_in": "Đăng nhập lại",
+    "sign_in_required": "Cần đăng nhập",
+    "expired_sign_in_required": "Đã hết hạn; hãy đăng nhập lại",
+    "wrongCallback": "Dán URL callback của lần đăng nhập này.",
+    "sign_in_hint": "Hãy đăng nhập cùng tài khoản tại đây. Đăng nhập trên máy hoặc ứng dụng khác sẽ không cập nhật proxy này.",
+    "signed_in": "Đã đăng nhập lại"
+  },
   "common": {
     "login": "Đăng nhập",
     "logout": "Đăng xuất",
@@ -17,6 +25,8 @@
     "success": "Thành công",
     "error": "Lỗi",
     "info": "Thông tin",
+    "more_info": "Thêm thông tin",
+    "more_info_about": "Thêm thông tin về {{label}}",
     "warning": "Cảnh báo",
     "loading": "Đang tải...",
     "connecting": "Đang kết nối...",
@@ -442,7 +452,11 @@
     "policy_rules_hint": "Các quy tắc tùy chỉnh được ưu tiên theo thứ tự danh sách. Kế thừa hoặc danh sách trống sẽ sử dụng quy tắc kế thừa; điều này không vô hiệu hóa chúng. Mẫu biểu thức chính quy (Regex) dùng cú pháp của Go.",
     "policy_retry_invalid": "Nhập một số nguyên an toàn không âm, hoặc chọn Kế thừa.",
     "policy_aliases_invalid": "Nhập tên model và bí danh không để trống cho mỗi hàng mới hoặc đã chỉnh sửa.",
-    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống."
+    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống.",
+    "sync_catalog_button": "Đồng bộ danh mục mô hình",
+    "sync_catalog_success": "Đã đồng bộ danh mục mô hình. Nhà cung cấp được cập nhật: {{providers}}",
+    "sync_catalog_unchanged": "Đã đồng bộ danh mục mô hình. Không có thay đổi.",
+    "sync_catalog_failed": "Không thể đồng bộ danh mục mô hình"
   },
   "antigravity_subscription": {
     "plan_unknown": "Không rõ",
@@ -452,6 +466,7 @@
     "plan_ultra_lite": "Ultra Lite"
   },
   "antigravity_quota": {
+    "verify_account": "Hãy xác minh tài khoản để tiếp tục.",
     "title": "Quota Antigravity",
     "empty_title": "Không có File xác thực Antigravity",
     "empty_desc": "Tải lên credential Antigravity để xem quota còn lại.",
@@ -515,10 +530,9 @@
     "cloud_session_credits": "Tín dụng phiên đám mây",
     "extra_usage_label": "Sử dụng thêm",
     "extra_usage_enabled": "Đã bật",
-    "extra_usage_disabled": "Đã tắt",
+    "extra_usage_disabled": "Chưa bật",
     "usage_spent_limit": "Đã chi {{spent}} / Giới hạn {{limit}}",
     "usage_utilization": "Đã dùng {{percent}}%",
-    "extra_usage_user_disabled": "Người dùng đã tắt",
     "extra_usage_spend_limit_reached": "Đã đạt giới hạn chi tiêu",
     "extra_usage_disabled_reason": "Lý do: {{reason}}",
     "dollar_balance_remaining": "Còn lại {{amount}}",
@@ -560,14 +574,17 @@
     "expires_label": "Thời gian gia hạn",
     "reset_credits_label": "Lượt đặt lại thủ công",
     "reset_credits_expiry_label": "Hết hạn đặt lại thủ công ({{timezone}})",
+    "reset_credit_select": "Chọn lượt đặt lại thủ công",
+    "reset_credit_hint": "Lượt đặt lại đã chọn sẽ được dùng để đặt lại quota Codex cho \"{{name}}\". Thời gian hết hạn theo giờ địa phương.",
+    "reset_credit_unavailable": "Lượt đặt lại thủ công không còn khả dụng. Hãy làm mới hạn mức trước khi thử lại.",
     "reset_credit_number": "Lượt đặt lại {{index}}",
     "reset_credits_expiry_failed": "Không thể tải thời hạn đặt lại thủ công: {{message}}",
     "reset_credits_invalid_payload": "Phản hồi thời hạn đặt lại thủ công không hợp lệ",
     "reset_button": "Đặt lại quota",
     "reset_confirm_title": "Đặt lại quota Codex",
-    "reset_confirm_message": "Thao tác này sẽ dùng 1 lượt đặt lại thủ công để đặt lại quota Codex cho \"{{name}}\". Tiếp tục?",
     "reset_confirm_button": "Đặt lại quota",
     "reset_not_confirmed": "Chưa xác nhận đặt lại quota thành công. Hãy làm mới quota trước khi thử lại.",
+    "reset_refresh_failed": "Hạn mức đã được đặt lại nhưng không đọc được số dư mới. Hãy làm mới hạn mức, đừng dùng thêm lượt đặt lại.",
     "reset_cooldown_failed": "Quota đã được đặt lại nhưng không thể xóa thời gian chờ của gateway. Trên kết nối ban đầu, hãy dùng chức năng xóa thời gian chờ ở trang tệp xác thực; không sử dụng thêm lượt đặt lại.",
     "reset_success": "Đã đặt lại quota Codex cho \"{{name}}\"",
     "reset_failed": "Không thể đặt lại quota Codex cho \"{{name}}\": {{message}}",
@@ -592,7 +609,6 @@
     "credit_overage_dialog_title": "Dùng Credit sau khi hết giới hạn sử dụng",
     "credit_overage_account": "Tài khoản",
     "credit_overage_current": "Trạng thái cài đặt",
-    "credit_overage_unknown_hint": "Cài đặt này chưa được xác nhận. Chọn một tùy chọn bên dưới để cập nhật.",
     "credit_overage_intro": "Khi được cho phép, ứng dụng có thể tiếp tục hoạt động sau khi hết hạn mức gói bằng cách sử dụng số dư Credit của tài khoản.",
     "credit_overage_scope_note": "Áp dụng cho mọi ứng dụng được phép sử dụng gói ChatGPT này.",
     "credit_overage_shared_note": "Có {{total}} thông tin xác thực trong bảng điều khiển dùng chung cài đặt tài khoản này.",
@@ -1405,6 +1421,8 @@
         "payload_invalid_number": "Nhập số hợp lệ",
         "payload_invalid_boolean": "Chọn true hoặc false",
         "payload_invalid_json": "Nhập JSON hợp lệ",
+        "invalid_server_id": "Nhập UUID khác không có dấu gạch nối.",
+        "invalid_oauth_error_rules": "Kiểm tra mã trạng thái, điều kiện khớp và hành động của quy tắc {{number}} trong kênh “{{channel}}”.",
         "invalid_trusted_proxies": "Mỗi proxy đáng tin cậy phải là một địa chỉ IP hoặc CIDR hợp lệ.",
         "invalid_discovery_service_type": "Sử dụng định dạng _tên._tcp: tên phải gồm 1–15 chữ cái, chữ số hoặc dấu gạch nối, không bắt đầu hoặc kết thúc bằng dấu gạch nối.",
         "invalid_duration": "Nhập khoảng thời gian hợp lệ, chẳng hạn như 30s hoặc 3h",
@@ -1417,7 +1435,12 @@
         "integer_range_0_65535": "Nhập số nguyên từ 0 đến 65535",
         "integer": "Nhập một số nguyên",
         "unsafe_integer_use_source": "Số nguyên này vượt quá phạm vi mà trình chỉnh sửa trực quan có thể xử lý chính xác. Hãy chỉnh sửa cài đặt này ở chế độ mã nguồn YAML.",
-        "invalid_catalog_source": "Nhập URL http(s) hoặc đường dẫn tệp tuyệt đối."
+        "invalid_catalog_source": "Nhập URL http(s) hoặc đường dẫn tệp tuyệt đối.",
+        "payload_replace_invalid_target": "Vai trò đích phải là user, system hoặc developer.",
+        "payload_replace_invalid_positions": "Chọn tất cả tin nhắn của vai trò đã chọn hoặc nhập danh sách vị trí gồm các số nguyên dương, không chọn cả hai.",
+        "payload_replace_invalid_paths": "Nhập ít nhất một đường dẫn JSON không rỗng. Không dùng đường dẫn cùng vai trò, all hoặc positions.",
+        "payload_replace_invalid_models": "Thêm ít nhất một mô hình có tên không rỗng và các điều kiện hợp lệ.",
+        "payload_replace_invalid_replacements": "Thêm ít nhất một phép thay thế hợp lệ. Văn bản nguồn không được rỗng; biểu thức chính quy dùng Go RE2. Văn bản thay thế rỗng sẽ xóa phần khớp."
       },
       "common": {
         "edit": "Chỉnh sửa",
@@ -1427,6 +1450,10 @@
         "add": "Thêm"
       },
       "serverExtras": {
+        "serverId": {
+          "label": "ID triển khai",
+          "hint": "UUID cố định của bản triển khai. Lưu giá trị trống sẽ tạo ID mới."
+        },
         "trustedProxies": {
           "label": "Proxy đáng tin cậy",
           "hint": "Địa chỉ IP hoặc CIDR; để trống nghĩa là các header chuyển tiếp không được tin cậy. Tin cậy dải mạng chứa tất cả địa chỉ có nguy cơ giả mạo IP client. Yêu cầu khởi động lại backend."
@@ -1463,6 +1490,11 @@
         "discoveryHint": "Yêu cầu giao diện mạng vật lý hỗ trợ multicast và địa chỉ lắng nghe non-loopback. Docker thường cần host networking; không đảm bảo khả năng tiếp cận."
       },
       "additions": {
+        "oauthErrorRules": {
+          "label": "Quy tắc lỗi yêu cầu OAuth",
+          "hint": "Đối chiếu lỗi từ máy chủ nguồn theo thứ tự cho từng kênh OAuth để quyết định chuyển thông tin xác thực và thời gian chờ.",
+          "channel": "Kênh OAuth (có thể nhập kênh của plugin)"
+        },
         "oauthTitle": "Hành vi của provider OAuth",
         "oauthHint": "Các cài đặt provider này chỉ áp dụng cho credential OAuth / file xác thực, không áp dụng cho credential API key.",
         "claudeTitle": "Claude",
@@ -1547,7 +1579,7 @@
         },
         "antigravityConnectionPoolMaxIdleConnsPerHost": {
           "label": "Số kết nối nhàn rỗi tối đa trên mỗi host",
-          "hint": "Số kết nối nhàn rỗi tối đa được duy trì cho mỗi host upstream trên mỗi credential. Mặc định: 2; giới hạn tối đa 100. Bằng 0 sẽ dùng mặc định của Go là 2; giá trị âm sẽ chuyển sang kết nối ngắn hạn."
+          "hint": "Số kết nối nhàn rỗi tối đa cho mỗi máy chủ nguồn và mỗi thông tin xác thực. Để trống để dùng mặc định 2, giới hạn là 100. Giá trị 0 hoặc âm sử dụng kết nối ngắn hạn."
         },
         "xaiInjectXSearch": {
           "label": "Chèn x_search",
@@ -1612,11 +1644,36 @@
           "devin": "Danh mục Devin",
           "placeholder": "Mặc định"
         }
+      },
+      "payload_replace": {
+        "title": "Thay thế văn bản trong payload",
+        "description": "Áp dụng sau khi ghi đè và trước khi lọc. Các phép thay thế chạy theo thứ tự trên những chuỗi hiện có.",
+        "target": "Phạm vi áp dụng",
+        "replacements": "Các phép thay thế",
+        "target_all": "Tất cả tin nhắn của vai trò này",
+        "target_positions": "Vị trí tin nhắn",
+        "target_hint": "Đếm từ 1 trong số tin nhắn của vai trò đã chọn ở payload cuối cùng, kể cả tin nhắn không có văn bản chỉnh sửa được. Phân tách bằng dấu phẩy.",
+        "from": "Văn bản nguồn",
+        "to": "Văn bản thay thế (để trống để xóa)",
+        "add_replacement": "Thêm phép thay thế",
+        "move_up": "Di chuyển lên",
+        "move_down": "Di chuyển xuống",
+        "reset_invalid": "Đặt lại quy tắc không hợp lệ",
+        "invalid_hint": "Quy tắc này chứa giá trị không được hỗ trợ hoặc sai định dạng. Hãy sửa trong YAML hoặc đặt lại quy tắc trước khi chỉnh sửa.",
+        "target_selector": "Loại đích",
+        "target_paths": "Đường dẫn JSON",
+        "paths_hint": "Đường dẫn tính từ gốc payload gửi đến nhà cung cấp. Bỏ qua giá trị không tồn tại hoặc không phải chuỗi.",
+        "from_or_pattern": "Văn bản nguồn hoặc mẫu",
+        "replacement_type": "Loại thay thế",
+        "literal": "Văn bản",
+        "regex": "Biểu thức chính quy (RE2)",
+        "pattern": "Mẫu RE2"
       }
     },
     "source_changes_before_visual": "Lưu hoặc hủy các chỉnh sửa mã nguồn chưa lưu trước khi chuyển sang chế độ trực quan.",
     "precise_save_incomplete": "Quá trình lưu chính xác chưa hoàn tất; một số thay đổi có thể đã được áp dụng. Bản nháp của bạn được giữ lại. Hãy lưu lại để xem xét các khác biệt còn lại trên máy chủ.",
     "unsafe_yaml_structure": "Trình chỉnh sửa trực quan không thể thay đổi {{path}} mà không ảnh hưởng đến các thiết lập YAML khác. Bản nháp được giữ lại. Hãy thực hiện thay đổi này trong trình chỉnh sửa mã nguồn.",
+    "sensitive_word_comments": "Lưu {{path}} ở chế độ trực quan sẽ làm mất chú thích YAML. Bản nháp vẫn được giữ. Hãy chuyển sang trình chỉnh sửa mã nguồn để kiểm tra và lưu cả chú thích.",
     "concurrent_list_conflict": "Danh sách trên máy chủ {{path}} đã thay đổi sau mốc cơ sở bản nháp của bạn. Thao tác lưu bị chặn để tránh ghi đè các thay đổi đó. Bản nháp của bạn được giữ lại; hãy ghi lại các chỉnh sửa, sau đó tải lại cấu hình và hợp nhất.",
     "precise_save_recovery_required": "Không thể đọc lại kết quả lưu. Đã tạm dừng chỉnh sửa. Lưu lại để khôi phục mốc cơ sở của bản nháp, hoặc tải lại cấu hình."
   },
@@ -1647,9 +1704,10 @@
     "upcoming_empty": "Không có lần đặt lại sắp tới cho cửa sổ này.",
     "upcoming_show_all": "Hiển thị tất cả {{count}} lần đặt lại",
     "upcoming_show_less": "Thu gọn danh sách đặt lại",
-    "title": "Quota",
+    "title": "Quản lý Quota",
     "description": "Theo dõi trạng thái quota OAuth của credential Antigravity, Codex, Claude, Kimi và xAI.",
-    "refresh_all_credentials": "Làm mới mọi hạn mức",
+    "open_verification_link": "Mở liên kết xác minh",
+    "refresh_page_quotas": "Làm mới quota trên trang này",
     "sort_label": "Sắp xếp",
     "sort_default": "Mặc định",
     "sort_soonest": "Sớm khôi phục nhất",
@@ -1963,6 +2021,7 @@
     "title": "Giới thiệu",
     "about_title": "Trung tâm Quản lý CLI Proxy API",
     "models_title": "Model khả dụng",
+    "models_desc": "Nhấn “Làm mới danh sách” để xem các mô hình khả dụng mới nhất. Nếu thiếu mô hình mới, hãy thử “Cập nhật danh mục mô hình”.",
     "models_loading": "Đang tải model khả dụng...",
     "models_empty": "/models không trả về model nào",
     "models_error": "Không thể tải danh sách model",
@@ -1984,7 +2043,13 @@
     "clear_login_desc": "Xóa dữ liệu đăng nhập đã lưu cục bộ và đăng xuất.",
     "clear_login_button": "Xóa dữ liệu đăng nhập",
     "clear_login_confirm": "Xóa dữ liệu đăng nhập cục bộ và đăng xuất ngay?",
-    "models_catalog_sources_link": "Nguồn danh mục"
+    "models_catalog_sources_link": "Nguồn danh mục",
+    "models_refresh_button": "Làm mới danh sách",
+    "models_refresh_success": "Đã làm mới danh sách mô hình khả dụng: {{count}}.",
+    "models_catalog_refresh_button": "Cập nhật danh mục mô hình",
+    "models_catalog_refresh_hint": "Cập nhật danh mục mô hình dùng chung cho mọi người để lấy thông tin mô hình mới nhất.",
+    "models_catalog_refresh_success": "Đã cập nhật danh mục mô hình.",
+    "models_catalog_refresh_failed": "Cập nhật danh mục mô hình thất bại"
   },
   "notification": {
     "save_failed": "Lưu thất bại",
@@ -2067,12 +2132,8 @@
       "codex": "Codex",
       "xai": "xAI",
       "claude": "Claude",
-      "claudeApi": "ClaudeAPI",
       "vertex": "Vertex",
       "openaiCompatibility": "Tương thích OpenAI",
-      "code0": "Code0",
-      "lmuAI": "LMU AI (Linhmou AI)",
-      "infistar": "Infistar",
       "kimi": "Kimi",
       "meta": "Muse (Meta)"
     },
@@ -2253,8 +2314,6 @@
       },
       "cloakCacheUserId": "Cache user_id",
       "cloakCacheUserIdHint": "Dùng lại user_id Claude cloak theo từng API key",
-      "experimentalCchSigning": "Ký CCH thử nghiệm",
-      "experimentalCchSigningHint": "Ký body /v1/messages Claude đã cloak cuối cùng bằng CCH",
       "validation": {
         "nameRequired": "Tên là bắt buộc",
         "apiKeyRequired": "Cần ít nhất một API key",
@@ -2432,6 +2491,17 @@
     "empty_title": "Không có credential Devin",
     "empty_desc": "Tải lên file credential Devin hoặc đăng nhập bằng CLI backend để truy vấn quota."
   },
+  "copilot_quota": {
+    "title": "Quota GitHub Copilot",
+    "empty_title": "Không có credential GitHub Copilot",
+    "empty_desc": "Đăng nhập bằng GitHub Copilot OAuth hoặc tải lên file credential GitHub Copilot để truy vấn quota.",
+    "idle": "Nhấn để truy vấn quota GitHub Copilot",
+    "loading": "Đang truy vấn quota GitHub Copilot…",
+    "load_failed": "Truy vấn quota thất bại: {{message}}",
+    "remaining": "Còn lại {{percent}}%",
+    "premium": "Hạn mức hằng tháng",
+    "unavailable": "Không thể lấy hạn mức. Hãy kiểm tra thông tin xác thực Copilot và thử lại."
+  },
   "meta_quota": {
     "title": "Quota Muse (Meta)",
     "empty_title": "Không có credential Muse",
@@ -2490,7 +2560,22 @@
     "ineligible": "Tài khoản này không đủ điều kiện.",
     "unavailable": "Tính năng đặt lại hiện không khả dụng.",
     "rate_limited": "Yêu cầu bị giới hạn tốc độ.",
-    "auth_error": "Ủy quyền đã bị từ chối."
+    "auth_error": "Ủy quyền đã bị từ chối.",
+    "kind_weekly": "Đặt lại hằng tuần",
+    "kind_session": "Đặt lại 5 giờ",
+    "kind_full": "Đặt lại toàn bộ",
+    "kind_fable": "Đặt lại Fable",
+    "kind_unknown": "Lượt đặt lại",
+    "selected_grant": "Lượt đã chọn: {{kind}} · {{label}}",
+    "redeem_grant": "Dùng {{kind}} · {{label}}",
+    "retry_grant": "Thử lại {{kind}} · {{label}}",
+    "no_usage": "Chưa có mức sử dụng Fable để đặt lại.",
+    "fable_hint": "Khôi phục hạn mức Fable và hoàn lại phần đã dùng vào hạn mức tuần. Mức sử dụng tuần khác không thay đổi.",
+    "exact_grant_hint": "Chỉ dùng đúng lượt đặt lại này.",
+    "choose_grant": "Chọn lượt đặt lại",
+    "no_grants": "Không có lượt đặt lại.",
+    "grant_expiry": "Hết hạn: {{date}}",
+    "grant_unavailable": "Hiện không khả dụng."
   },
   "siwc": {
     "title": "Liên kết SIWC",
@@ -2526,5 +2611,29 @@
     "error": "Liên kết thất bại. Hãy bắt đầu lại.",
     "unsupported": "Máy chủ này không hỗ trợ liên kết SIWC.",
     "expired": "Phiên liên kết đã hết hạn. Hãy bắt đầu lại."
+  },
+  "sensitive_replacements": {
+    "literal_title": "Thay thế văn bản nguyên dạng",
+    "pattern_title": "Thay thế bằng biểu thức chính quy",
+    "group_title": "Thay thế nội dung nhạy cảm",
+    "literal_hint": "Các dòng chưa có văn bản nguyên dạng chỉ nằm trong bản nháp và không được lưu.",
+    "pattern_hint": "Các quy tắc chạy theo thứ tự với cú pháp Go RE2; không hỗ trợ lookaround và tham chiếu ngược trong mẫu. Máy chủ loại bỏ mẫu không hợp lệ hoặc trống.",
+    "literal_key": "Văn bản nguyên dạng",
+    "replacement": "Nội dung thay thế",
+    "replacement_placeholder": "Để trống để xóa phần khớp",
+    "pattern": "Mẫu",
+    "duplicate_key": "Khóa trùng lặp. Thay đổi thay thế nguyên dạng chưa được áp dụng cho đến khi xử lý các khóa trùng.",
+    "add_literal": "Thêm thay thế nguyên dạng",
+    "add_pattern": "Thêm quy tắc regex",
+    "empty_literal": "Chưa có thay thế nguyên dạng nào.",
+    "empty_pattern": "Chưa có quy tắc regex nào.",
+    "literal_key_row": "Văn bản nguyên dạng, dòng {{row}}",
+    "literal_value_row": "Thay thế nguyên dạng, dòng {{row}}",
+    "pattern_row": "Mẫu regex, dòng {{row}}",
+    "pattern_value_row": "Thay thế regex, dòng {{row}}",
+    "remove_literal": "Xóa thay thế nguyên dạng dòng {{row}}",
+    "remove_pattern": "Xóa quy tắc regex dòng {{row}}",
+    "move_up": "Chuyển quy tắc regex dòng {{row}} lên",
+    "move_down": "Chuyển quy tắc regex dòng {{row}} xuống"
   }
 }

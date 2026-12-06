@@ -122,6 +122,7 @@
 
 .tileSub {
   @include text-identifier;
+  overflow-wrap: anywhere;
   color: var(--text-secondary);
   font-size: $text-sm;
   line-height: $leading-sm;

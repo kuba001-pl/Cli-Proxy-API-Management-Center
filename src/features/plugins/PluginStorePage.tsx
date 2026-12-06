@@ -44,6 +44,7 @@ import {
 } from './pluginReleaseVersions';
 import { waitForPluginStoreState } from './pluginPolling';
 import { resolvePluginDisplayState } from './pluginStatus';
+import { getStoreEntryDisplay } from './pluginStoreMetadata';
 import styles from './PluginStorePage.module.scss';
 
 type StoreStatusFilter = 'all' | 'installed' | 'notInstalled' | 'updates';
@@ -66,8 +67,8 @@ const getErrorDetailMessage = (error: unknown): string => {
 const DESCRIPTION_COLLAPSED_LINES = 2;
 
 /** Display title of a store entry; plugin-published names are masked in Privacy Mode. */
-const getStoreEntryTitle = (entry: PluginStoreEntry, privacyEnabled: boolean) =>
-  privacyText(privacyEnabled, entry.name || entry.id);
+const getStoreEntryTitle = (entry: PluginStoreEntry, language: string, privacyEnabled: boolean) =>
+  privacyText(privacyEnabled, getStoreEntryDisplay(entry, language).name || entry.id);
 const getStoreEntryKey = (entry: PluginStoreEntry) => entry.storeId || entry.id;
 const getDescriptionDOMID = (entryKey: string) =>
   `plugin-store-desc-${encodeURIComponent(entryKey)}`;
@@ -232,10 +233,12 @@ function PluginInstallOptionsModal({
 
   if (!entry) return null;
 
+  const entryDisplay = getStoreEntryDisplay(entry, i18n.language);
+  const entryTitle = getStoreEntryTitle(entry, i18n.language, privacyEnabled);
   // Name the plugin in the decision title, and keep its trust context (publisher, source,
   // listed version, target backend) visible where the user actually confirms.
   const title = t(isUpdate ? 'plugin_store.gate_title_update' : 'plugin_store.gate_title', {
-    name: getStoreEntryTitle(entry, privacyEnabled),
+    name: entryTitle,
   });
   const isOfficial = isOfficialPlugin(entry);
   const summarySource = isDefaultPluginStoreSource(entry)
@@ -245,7 +248,7 @@ function PluginInstallOptionsModal({
     {
       key: 'publisher',
       label: t('plugin_store.install_summary_publisher'),
-      value: privacyText(privacyEnabled, entry.author),
+      value: privacyText(privacyEnabled, entryDisplay.author),
     },
     { key: 'source', label: t('plugin_store.gate_source_label'), value: summarySource },
     {
@@ -263,8 +266,8 @@ function PluginInstallOptionsModal({
     !supportsVersionSelection || versionMode === 'latest' ? '' : version.trim();
   const displayVersion = requestedVersion || entry.version;
   const target = displayVersion
-    ? `${getStoreEntryTitle(entry, privacyEnabled)} ${privacyText(privacyEnabled, formatPluginVersion(displayVersion))}`
-    : getStoreEntryTitle(entry, privacyEnabled);
+    ? `${entryTitle} ${privacyText(privacyEnabled, formatPluginVersion(displayVersion))}`
+    : entryTitle;
   const message = isUpdate
     ? t('plugin_store.update_confirm_message', { target })
     : t('plugin_store.install_confirm_message', { target });
@@ -504,7 +507,7 @@ function PluginInstallOptionsModal({
 }
 
 export function PluginStorePage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const privacyEnabled = usePrivacyStore((state) => state.enabled);
   const navigate = useNavigate();
   const connectionStatus = useAuthStore((state) => state.connectionStatus);
@@ -605,6 +608,7 @@ export function PluginStorePage() {
     if (!query) return byStatus;
 
     return byStatus.filter((plugin) => {
+      const display = getStoreEntryDisplay(plugin, i18n.language);
       const haystack = [
         plugin.id,
         plugin.name,
@@ -615,13 +619,19 @@ export function PluginStorePage() {
         plugin.sourceUrl,
         plugin.license,
         ...plugin.tags,
+        // 翻译与根字段一起可搜，避免切语言后搜不到原文。
+        display.name,
+        display.description,
+        display.author,
+        display.license,
+        ...display.tags,
       ]
         .filter(Boolean)
         .join(' ')
         .toLowerCase();
       return haystack.includes(query);
     });
-  }, [data?.plugins, filter, statusFilter]);
+  }, [data?.plugins, filter, i18n.language, statusFilter]);
 
   const statusFilters: Array<{ key: StoreStatusFilter; label: string; count: number }> = [
     { key: 'all', label: t('plugin_store.filter_all'), count: stats.total },
@@ -636,7 +646,9 @@ export function PluginStorePage() {
 
   const restartNames = restartRequiredKeys.map((key) => {
     const entry = data?.plugins.find((plugin) => getStoreEntryKey(plugin) === key);
-    return entry ? getStoreEntryTitle(entry, privacyEnabled) : privacyText(privacyEnabled, key);
+    return entry
+      ? getStoreEntryTitle(entry, i18n.language, privacyEnabled)
+      : privacyText(privacyEnabled, key);
   });
 
   const hasActiveFilters = Boolean(filter.trim()) || statusFilter !== 'all';
@@ -838,9 +850,10 @@ export function PluginStorePage() {
 
   const renderCard = (entry: PluginStoreEntry) => {
     const entryKey = getStoreEntryKey(entry);
+    const display = getStoreEntryDisplay(entry, i18n.language);
     const logo = resolvePluginAssetURL(entry.logo, apiBase);
     const repositoryURL = buildRepositoryURL(entry.repository);
-    const homepageURL = /^https?:\/\//i.test(entry.homepage) ? entry.homepage : '';
+    const homepageURL = /^https?:\/\//i.test(display.homepage) ? display.homepage : '';
     const isUpdate = entry.installed && entry.updateAvailable;
     const isOfficial = isOfficialPlugin(entry);
     const versionText =
@@ -870,7 +883,7 @@ export function PluginStorePage() {
       : null;
     const metaItems = [
       privacyText(privacyEnabled, versionText),
-      privacyText(privacyEnabled, entry.author),
+      privacyText(privacyEnabled, display.author),
     ].filter(Boolean);
     const isInstalling = installingKey === entryKey;
     const hasPendingInstall = Boolean(installingKey);
@@ -893,6 +906,7 @@ export function PluginStorePage() {
       : '';
     const actionDisabled = !connected || missingAuth || (hasPendingInstall && !isInstalling);
     const actionTitle = missingAuth ? t('plugin_store.auth_required_hint') : undefined;
+    const entryTitle = getStoreEntryTitle(entry, i18n.language, privacyEnabled);
 
     return (
       <article key={entryKey} className={styles.card}>
@@ -901,7 +915,7 @@ export function PluginStorePage() {
             <StoreCardLogo src={logo} />
           </div>
           <div className={styles.cardTitleBlock}>
-            <h2 className={styles.cardTitle}>{getStoreEntryTitle(entry, privacyEnabled)}</h2>
+            <h2 className={styles.cardTitle}>{entryTitle}</h2>
             <span className={styles.cardId}>
               {entry.id}
               {sourceText ? ` · ${sourceText}` : null}
@@ -931,7 +945,7 @@ export function PluginStorePage() {
               : `${t('plugin_store.badge_installed')} · ${t(installedState.labelKey)}`}
           </p>
         ) : null}
-        {entry.description ? (
+        {display.description ? (
           <div className={styles.cardDescBlock}>
             <p
               id={descriptionID}
@@ -940,7 +954,7 @@ export function PluginStorePage() {
                 isDescriptionExpanded ? styles.cardDescExpanded : ''
               }`}
             >
-              {privacyText(privacyEnabled, entry.description)}
+              {privacyText(privacyEnabled, display.description)}
             </p>
             {isDescriptionOverflowing ? (
               <button
@@ -970,9 +984,9 @@ export function PluginStorePage() {
             ))}
           </div>
         ) : null}
-        {entry.license || platformText ? (
+        {display.license || platformText ? (
           <div className={`${styles.cardMeta} ${styles.cardMetaTechnical}`}>
-            {[privacyText(privacyEnabled, entry.license), platformText]
+            {[privacyText(privacyEnabled, display.license), platformText]
               .filter(Boolean)
               .map((item, index) => (
                 <span key={`${entryKey}-tech-${index}`} className={styles.metaItem}>
@@ -982,9 +996,9 @@ export function PluginStorePage() {
               ))}
           </div>
         ) : null}
-        {entry.tags.length > 0 ? (
+        {display.tags.length > 0 ? (
           <div className={styles.tagRow}>
-            {entry.tags.map((tag) => (
+            {display.tags.map((tag) => (
               <span key={`${entryKey}-tag-${tag}`} className={styles.tag}>
                 {privacyText(privacyEnabled, tag)}
               </span>

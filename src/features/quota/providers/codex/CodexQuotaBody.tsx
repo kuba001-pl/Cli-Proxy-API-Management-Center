@@ -1,5 +1,5 @@
 /**
- * Codex 额度渲染体：套餐 chip 行（档位见 cardTier.ts）、重置积分明细、用量窗口水位条。
+ * Codex 额度渲染体：套餐 chip 行（档位见 cardTier.ts）、宿主插槽、重置积分明细、用量窗口水位条。
  */
 
 import { useMemo } from 'react';
@@ -25,7 +25,13 @@ import { collectQuotaRowInstants, pickUrgentRowId, resetCreditRowId } from '../.
 import { planValueClassForTier, resolveCodexCardTier } from '../../cardTier';
 import type { QuotaBodyProps } from '../../types';
 
-export function CodexQuotaBody({ quota, classes, part }: QuotaBodyProps<CodexQuotaState>) {
+export function CodexQuotaBody({
+  quota,
+  classes,
+  planItems,
+  afterPlan,
+  part,
+}: QuotaBodyProps<CodexQuotaState>) {
   const { t, i18n } = useTranslation();
   const showPlan = part !== 'details';
   const showDetails = part !== 'plan';
@@ -84,7 +90,8 @@ export function CodexQuotaBody({ quota, classes, part }: QuotaBodyProps<CodexQuo
           expiryDisplay ||
           creditsUnlimited ||
           creditBalance !== null ||
-          rateLimitResetCreditsAvailableCount !== null) && (
+          rateLimitResetCreditsAvailableCount !== null ||
+          planItems) && (
           <div className={classes.codexPlan}>
             {planLabel && (
               <span className={classes.codexPlanItem}>
@@ -121,8 +128,10 @@ export function CodexQuotaBody({ quota, classes, part }: QuotaBodyProps<CodexQuo
                 </span>
               </span>
             )}
+            {planItems}
           </div>
         )}
+      {showDetails && afterPlan}
       {!showDetails ? null : rateLimitResetCredits.length > 0 ? (
         <div className={classes.codexResetCredits}>
           <div className={classes.codexResetCreditsTitle}>

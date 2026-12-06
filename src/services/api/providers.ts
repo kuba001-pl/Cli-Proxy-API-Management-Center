@@ -3,6 +3,7 @@ import { apiClient } from './client';
 import { guardConfigConnection } from './configValue';
 import { isRecord } from '@/utils/helpers';
 import { normalizeApiKeyEntry, normalizeProviderGroups } from './transformers';
+import { serializeErrorRule } from './errorRules';
 import { serializeModelOptions } from './providerModels';
 import type {
   GeminiKeyConfig,
@@ -45,16 +46,11 @@ const serializeApiKeyEntry = (entry: ApiKeyEntry) => {
   return payload;
 };
 
-const serializeRuntimePolicy = (config: ProviderRuntimePolicy, supportsErrors = true) => {
+const serializeRuntimePolicy = (config: ProviderRuntimePolicy) => {
   const payload: Record<string, unknown> = {};
   if (config.requestRetry !== undefined) payload['request-retry'] = config.requestRetry;
-  if (supportsErrors && config.requestScopedErrors !== undefined) {
-    payload['request-scoped-errors'] = config.requestScopedErrors.map((rule) => ({
-      ...(rule.status !== undefined ? { status: rule.status } : {}),
-      ...(rule.match !== undefined ? { match: rule.match } : {}),
-      ...(rule.matchRegex !== undefined ? { 'match-regexr': rule.matchRegex } : {}),
-      ...(rule.action !== undefined ? { action: rule.action } : {}),
-    }));
+  if (config.requestScopedErrors !== undefined) {
+    payload['request-scoped-errors'] = config.requestScopedErrors.map(serializeErrorRule);
   }
   return payload;
 };
@@ -114,6 +110,12 @@ const serializeProviderKey = (config: ProviderKeyConfig, family: ProviderFamily)
     if (config.cloak.sensitiveWords && config.cloak.sensitiveWords.length) {
       cloakPayload['sensitive-words'] = config.cloak.sensitiveWords;
     }
+    if (config.cloak.sensitiveWordsReplace !== undefined) {
+      cloakPayload['sensitive-words-replace'] = config.cloak.sensitiveWordsReplace;
+    }
+    if (config.cloak.sensitivePatternsReplace !== undefined) {
+      cloakPayload['sensitive-patterns-replace'] = config.cloak.sensitivePatternsReplace;
+    }
     if (config.cloak.cacheUserId !== undefined) {
       cloakPayload['cache-user-id'] = config.cloak.cacheUserId;
     }
@@ -146,7 +148,7 @@ const serializeVertexModelAliases = (models?: ModelAlias[]) =>
 const serializeVertexKey = (config: ProviderKeyConfig) => {
   const payload: Record<string, unknown> = {
     'api-key': config.apiKey,
-    ...serializeRuntimePolicy(config, false),
+    ...serializeRuntimePolicy(config),
   };
   if (config.disableCooling !== undefined) payload['disable-cooling'] = config.disableCooling;
   if (config.priority !== undefined) payload.priority = config.priority;

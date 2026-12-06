@@ -9,6 +9,7 @@ import {
   IconBookOpen,
   IconExternalLink,
   IconCode,
+  IconRefreshCw,
   IconSlidersHorizontal,
 } from '@/components/ui/icons';
 import {
@@ -18,7 +19,7 @@ import {
   useModelsStore,
   useThemeStore,
 } from '@/stores';
-import { apiClient, configApi, versionApi } from '@/services/api';
+import { apiClient, configApi, modelsApi, versionApi } from '@/services/api';
 import { useApiKeyForModels } from '@/hooks/useApiKeysForModels';
 import { formatDateTimeValue } from '@/utils/format';
 import { compareVersions } from '@/utils/compareVersions';
@@ -89,7 +90,10 @@ export function SystemPage() {
   const [requestLogTouched, setRequestLogTouched] = useState(false);
   const [requestLogSaving, setRequestLogSaving] = useState(false);
   const [checkingVersion, setCheckingVersion] = useState(false);
+  const [syncingModelCatalog, setSyncingModelCatalog] = useState(false);
 
+  const catalogSyncPendingRef = useRef(false);
+  const catalogRequestId = useRef(0);
   const versionTapCount = useRef(0);
   const versionTapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -116,7 +120,10 @@ export function SystemPage() {
 
   const resolveApiKey = useApiKeyForModels();
 
-  const fetchModels = async ({ forceRefresh = false }: { forceRefresh?: boolean } = {}) => {
+  const fetchModels = async ({
+    forceRefresh = false,
+    notify = false,
+  }: { forceRefresh?: boolean; notify?: boolean } = {}) => {
     if (auth.connectionStatus !== 'connected') {
       setModelStatus({
         type: 'warning',
@@ -144,12 +151,55 @@ export function SystemPage() {
           ? t('system_info.models_count', { count: list.length })
           : t('system_info.models_empty'),
       });
+      if (notify) {
+        showNotification(
+          t('system_info.models_refresh_success', { count: list.length }),
+          'success'
+        );
+      }
     } catch (err: unknown) {
       if (revision !== apiClient.getConnectionRevision()) return;
       const message = err instanceof Error ? err.message : typeof err === 'string' ? err : '';
       const suffix = message ? `: ${message}` : '';
       const text = `${t('system_info.models_error')}${suffix}`;
       setModelStatus({ type: 'error', message: text });
+    }
+  };
+
+  const handleCatalogRefresh = async () => {
+    if (
+      catalogSyncPendingRef.current ||
+      syncingModelCatalog ||
+      modelsLoading ||
+      auth.connectionStatus !== 'connected'
+    ) {
+      return;
+    }
+    const requestId = ++catalogRequestId.current;
+    const revision = apiClient.getConnectionRevision();
+    const isCurrent = () =>
+      requestId === catalogRequestId.current && revision === apiClient.getConnectionRevision();
+    catalogSyncPendingRef.current = true;
+    setSyncingModelCatalog(true);
+    try {
+      await modelsApi.refreshCatalog(isCurrent);
+      if (!isCurrent()) return;
+      useModelsStore.getState().clearCache();
+      await fetchModels({ forceRefresh: true });
+      if (!isCurrent()) return;
+      showNotification(t('system_info.models_catalog_refresh_success'), 'success');
+    } catch (error: unknown) {
+      if (!isCurrent()) return;
+      const message = error instanceof Error ? error.message : '';
+      showNotification(
+        `${t('system_info.models_catalog_refresh_failed')}${message ? `: ${message}` : ''}`,
+        'error'
+      );
+    } finally {
+      if (isCurrent()) {
+        catalogSyncPendingRef.current = false;
+        setSyncingModelCatalog(false);
+      }
     }
   };
 
@@ -283,6 +333,11 @@ export function SystemPage() {
 
   useEffect(() => {
     fetchModels();
+    return () => {
+      catalogRequestId.current += 1;
+      catalogSyncPendingRef.current = false;
+      setSyncingModelCatalog(false);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [auth.connectionStatus, auth.apiBase]);
 
@@ -377,6 +432,12 @@ export function SystemPage() {
               <div className={styles.tileSub}>
                 {privacyIdentity(privacyEnabled, auth.apiBase) || '-'}
               </div>
+              {config?.serverId && (
+                <div className={styles.tileSub}>
+                  {t('config_management.visual.serverExtras.serverId.label')}{' '}
+                  <code>{privacyIdentity(privacyEnabled, config.serverId)}</code>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -395,10 +456,23 @@ export function SystemPage() {
               <Button
                 variant="secondary"
                 size="sm"
-                onClick={() => fetchModels({ forceRefresh: true })}
-                loading={modelsLoading}
+                onClick={() => void handleCatalogRefresh()}
+                loading={syncingModelCatalog}
+                disabled={modelsLoading || auth.connectionStatus !== 'connected'}
+                title={t('system_info.models_catalog_refresh_hint')}
               >
-                {t('common.refresh')}
+                {!syncingModelCatalog && <IconRefreshCw size={16} />}
+                {t('system_info.models_catalog_refresh_button')}
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => void fetchModels({ forceRefresh: true, notify: true })}
+                loading={modelsLoading}
+                disabled={syncingModelCatalog || auth.connectionStatus !== 'connected'}
+              >
+                {!modelsLoading && <IconRefreshCw size={16} />}
+                {t('system_info.models_refresh_button')}
               </Button>
             </div>
           </header>
@@ -428,9 +502,9 @@ export function SystemPage() {
                           <span className={styles.modelName}>
                             {privacyText(privacyEnabled, model.name)}
                           </span>
-                          {model.alias && (
+                          {(model.alias || model.displayName) && (
                             <span className={styles.modelAlias}>
-                              {privacyText(privacyEnabled, model.alias)}
+                              {privacyText(privacyEnabled, model.alias || model.displayName || '')}
                             </span>
                           )}
                         </span>

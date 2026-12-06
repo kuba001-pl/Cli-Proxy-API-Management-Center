@@ -138,7 +138,8 @@ describe('privacy wiring in config, plugins and OAuth editor pages', () => {
     expect(plugins).toContain('privacyText(privacyEnabled, error)');
     expect(plugins).toContain('privacyText(privacyEnabled, field.description)');
     const store = source('src/features/plugins/PluginStorePage.tsx');
-    expect(store).toContain('privacyText(privacyEnabled, entry.author)');
+    expect(store).toContain('privacyText(privacyEnabled, display.author)');
+    expect(store).toContain('privacyText(privacyEnabled, entryDisplay.author)');
     expect(store).toContain('privacyText(privacyEnabled, error.message)');
     // C08: store source warnings.
     expect(store).toContain('privacyText(privacyEnabled, sourceLabel)');

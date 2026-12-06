@@ -19,6 +19,9 @@ export type VaultHeaderProps = {
   refreshingCredentials?: boolean;
   credentialRefreshDisabled?: boolean;
   onRefreshCredentials?: () => void;
+  syncingModelCatalog?: boolean;
+  modelCatalogSyncDisabled?: boolean;
+  onSyncModelCatalog?: () => void;
 };
 
 /**
@@ -37,6 +40,9 @@ export function VaultHeader(props: VaultHeaderProps) {
     refreshingCredentials = false,
     credentialRefreshDisabled = false,
     onRefreshCredentials,
+    syncingModelCatalog = false,
+    modelCatalogSyncDisabled = false,
+    onSyncModelCatalog,
   } = props;
   const { t } = useTranslation();
   const revealRef = useRevealGroup<HTMLElement>();
@@ -56,6 +62,18 @@ export function VaultHeader(props: VaultHeaderProps) {
         )}
       </div>
       <div className={styles.actions} data-reveal>
+        {onSyncModelCatalog && (
+          <Button
+            variant="ghost"
+            size="sm"
+            loading={syncingModelCatalog}
+            onClick={onSyncModelCatalog}
+            disabled={disableControls || modelCatalogSyncDisabled || syncingModelCatalog}
+          >
+            {!syncingModelCatalog && <IconRefreshCw size={14} />}
+            {t('auth_files.sync_catalog_button')}
+          </Button>
+        )}
         {onRefreshCredentials && (
           <Button
             variant="ghost"

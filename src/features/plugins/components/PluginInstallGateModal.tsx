@@ -8,6 +8,7 @@ import { useAuthStore } from '@/stores';
 import { usePrivacyStore } from '@/stores/usePrivacyStore';
 import { privacyText } from '@/utils/privacy';
 import type { PluginStoreEntry } from '@/types';
+import { getStoreEntryDisplay } from '../pluginStoreMetadata';
 import {
   buildRepositoryURL,
   getPluginConfirmToken,
@@ -43,7 +44,7 @@ export function PluginInstallGateModal({
   onClose,
   onConfirm,
 }: PluginInstallGateModalProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const apiBase = useAuthStore((state) => state.apiBase);
   const privacyEnabled = usePrivacyStore((state) => state.enabled);
   const [step, setStep] = useState(1);
@@ -62,7 +63,10 @@ export function PluginInstallGateModal({
 
   if (!entry) return null;
 
-  const title = privacyText(privacyEnabled, entry.name || entry.id);
+  const title = privacyText(
+    privacyEnabled,
+    getStoreEntryDisplay(entry, i18n.language).name || entry.id
+  );
   const repoSlug = getPluginRepositorySlug(entry.repository);
   const repositoryURL = buildRepositoryURL(entry.repository);
   const repoLabel = repoSlug || entry.id;

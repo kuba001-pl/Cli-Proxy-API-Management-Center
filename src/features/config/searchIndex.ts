@@ -223,6 +223,22 @@ export const CONFIG_FIELD_SEARCH_INDEX: ConfigFieldSearchEntry[] = [
 
   // ── connectivity ──────────────────────────────────────────────────────────
   {
+    fieldId: 'serverId',
+    sectionId: 'connectivity',
+    labelKey: L('serverExtras.serverId.label'),
+    hintKey: L('serverExtras.serverId.hint'),
+    yamlKeys: ['server', 'server-id'],
+    keywords: ['UUID'],
+  },
+  {
+    fieldId: 'oauthErrorRules',
+    sectionId: 'advanced',
+    labelKey: L('additions.oauthErrorRules.label'),
+    hintKey: L('additions.oauthErrorRules.hint'),
+    yamlKeys: ['oauth', 'request-scoped-errors'],
+    keywords: ['Copilot', 'match-regexr'],
+  },
+  {
     fieldId: 'githubToken',
     sectionId: 'connectivity',
     labelKey: L('sections.server.github_token'),
@@ -630,6 +646,34 @@ export const CONFIG_FIELD_SEARCH_INDEX: ConfigFieldSearchEntry[] = [
     yamlKeys: ['plugins', 'store-auth'],
   },
   {
+    fieldId: 'antigravitySensitiveWordsReplace',
+    sectionId: 'advanced',
+    labelKey: 'sensitive_replacements.literal_title',
+    yamlKeys: ['oauth', 'providers', 'antigravity', 'sensitive-words-replace'],
+    keywords: ['antigravity', 'replacement', 'RE2'],
+  },
+  {
+    fieldId: 'antigravitySensitivePatternsReplace',
+    sectionId: 'advanced',
+    labelKey: 'sensitive_replacements.pattern_title',
+    yamlKeys: ['oauth', 'providers', 'antigravity', 'sensitive-patterns-replace'],
+    keywords: ['antigravity', 'replacement', 'RE2'],
+  },
+  {
+    fieldId: 'devinSensitiveWordsReplace',
+    sectionId: 'advanced',
+    labelKey: 'sensitive_replacements.literal_title',
+    yamlKeys: ['oauth', 'providers', 'devin', 'sensitive-words-replace'],
+    keywords: ['devin', 'replacement', 'RE2'],
+  },
+  {
+    fieldId: 'devinSensitivePatternsReplace',
+    sectionId: 'advanced',
+    labelKey: 'sensitive_replacements.pattern_title',
+    yamlKeys: ['oauth', 'providers', 'devin', 'sensitive-patterns-replace'],
+    keywords: ['devin', 'replacement', 'RE2'],
+  },
+  {
     fieldId: 'antigravitySensitiveWords',
     sectionId: 'advanced',
     labelKey: L('sections.system.antigravity_sensitive_words'),
@@ -766,6 +810,25 @@ export const CONFIG_FIELD_SEARCH_INDEX: ConfigFieldSearchEntry[] = [
     labelKey: L('sections.payload.override_raw_rules'),
     hintKey: L('sections.payload.override_raw_rules_desc'),
     keywords: ['payload', 'rule', 'json'],
+  },
+  {
+    fieldId: 'payloadReplaceRules',
+    yamlKeys: ['requests', 'payload', 'replace'],
+    sectionId: 'payload',
+    labelKey: L('payload_replace.title'),
+    keywords: [
+      'payload',
+      'rule',
+      'replace',
+      'replacements',
+      'user',
+      'system',
+      'developer',
+      'paths',
+      'positions',
+      'literal',
+      'regex',
+    ],
   },
   {
     fieldId: 'payloadFilterRules',

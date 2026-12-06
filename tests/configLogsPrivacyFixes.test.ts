@@ -119,7 +119,7 @@ describe('source privacy preview is separate and read-only (C01)', () => {
     expect(editable).toContain('value={value}');
     expect(editable).toContain('onChange={onChange}');
     const editor = source('src/features/config/components/ConfigSourceEditor.tsx');
-    expect(editor).toContain('onChange={readOnly ? undefined : onChange}');
+    expect(editor).toContain('onChange={readOnly || !onChange ? undefined : handleChange}');
     expect(editor).toContain('readOnly={readOnly}');
   });
 });
