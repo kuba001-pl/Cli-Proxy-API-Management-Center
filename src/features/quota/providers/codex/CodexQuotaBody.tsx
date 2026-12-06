@@ -85,46 +85,18 @@ export function CodexQuotaBody({
 
   return (
     <>
-<<<<<<< HEAD
       {showPlan &&
         (planLabel ||
           expiryDisplay ||
           creditsUnlimited ||
           creditBalance !== null ||
-          rateLimitResetCreditsAvailableCount !== null) && (
+          rateLimitResetCreditsAvailableCount !== null ||
+          planItems) && (
           <div className={classes.codexPlan}>
             {planLabel && (
               <span className={classes.codexPlanItem}>
                 <span className={classes.codexPlanLabel}>{t('codex_quota.plan_label')}</span>
                 <span className={planValueClass}>{planLabel}</span>
-=======
-      {(planLabel ||
-        expiryDisplay ||
-        creditsUnlimited ||
-        creditBalance !== null ||
-        rateLimitResetCreditsAvailableCount !== null ||
-        planItems) && (
-        <div className={classes.codexPlan}>
-          {planLabel && (
-            <span className={classes.codexPlanItem}>
-              <span className={classes.codexPlanLabel}>{t('codex_quota.plan_label')}</span>
-              <span className={planValueClass}>{planLabel}</span>
-            </span>
-          )}
-          {expiryDisplay && (
-            <span className={classes.codexPlanItem}>
-              <span className={classes.codexPlanLabel}>{t('codex_quota.expires_label')}</span>
-              <span className={classes.codexPlanValue}>{expiryDisplay.absolute}</span>
-              {expiryDisplay.relative && (
-                <span className={classes.quotaResetRelative}>{expiryDisplay.relative}</span>
-              )}
-            </span>
-          )}
-          {(creditsUnlimited || creditBalance !== null) && (
-            <span className={classes.codexPlanItem}>
-              <span className={classes.codexPlanLabel}>
-                {t('codex_quota.credit_balance_label')}
->>>>>>> 43a233c5 (feat(quota): expose Codex credit overage controls)
               </span>
             )}
             {expiryDisplay && (

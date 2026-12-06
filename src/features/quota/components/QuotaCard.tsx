@@ -1,32 +1,14 @@
-<<<<<<< HEAD
 /** Provider quota row: identity, retained observations, loading/error state and actions. */
-=======
-import { QuotaErrorMessage } from '@/features/quota/components/QuotaErrorMessage';
-import { ProviderArtwork } from '@/components/common/ProviderArtwork';
-/**
- * Provider quota card: identity, loading/error state, quota body, and actions.
- * Claude observations remain visible while refreshing or after a failed read.
- */
->>>>>>> 2d303a63 (feat: add QuotaErrorMessage component and enhance quota error handling)
 
 import { useState, type CSSProperties } from 'react';
 import { usePrivacyStore } from '@/stores/usePrivacyStore';
 import { privacyText } from '@/utils/privacy';
 import { useTranslation } from 'react-i18next';
-<<<<<<< HEAD
 import { Link } from 'react-router-dom';
 import { IconAlertTriangle, IconKey, IconRefreshCw } from '@/components/ui/icons';
-import type { ClaudeQuotaState, ResolvedTheme } from '@/types';
-=======
-import { IconRefreshCw } from '@/components/ui/icons';
 import type { ClaudeQuotaState, CodexQuotaState, ResolvedTheme } from '@/types';
-<<<<<<< HEAD
->>>>>>> 43a233c5 (feat(quota): expose Codex credit overage controls)
-import { resolveQuotaErrorMessage } from '@/utils/quota';
 import { getQuotaPrivacyDisplayName } from '@/utils/quota/identity';
-=======
-import { getQuotaDisplayName } from '@/utils/quota/identity';
->>>>>>> 2d303a63 (feat: add QuotaErrorMessage component and enhance quota error handling)
+import { QuotaErrorMessage } from '@/features/quota/components/QuotaErrorMessage';
 import {
   getAuthFileIcon,
   getThemeSurfaceIconBackground,
@@ -118,17 +100,8 @@ export function QuotaCard(props: QuotaCardProps) {
       : entry.type;
   const iconSrc = getAuthFileIcon(providerType, resolvedTheme);
   const typeLabel = getTypeLabel(t, providerType);
-<<<<<<< HEAD
-  const errorMessage = privacyText(
-    privacyEnabled,
-    resolveQuotaErrorMessage(t, quota?.errorStatus, quota?.error || t('common.unknown_error')),
-    [file.email, file.projectId]
-  );
   // Claude banked resets join the plan chip row; their expiry list follows it. Reset
   // availability feedback comes after the quota itself: it is secondary to the reading.
-=======
-  // Claude banked resets join the plan chip row; their expiry list follows it.
->>>>>>> 2d303a63 (feat: add QuotaErrorMessage component and enhance quota error handling)
   const showClaudeReset = entry.type === 'claude' && status === 'success';
   const claudePlanItems = showClaudeReset ? (
     <span className={quotaClasses.codexPlanItem}>
