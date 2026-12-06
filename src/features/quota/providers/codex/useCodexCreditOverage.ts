@@ -15,6 +15,7 @@ import {
   type CodexCreditOverageContext,
 } from './creditOverage';
 import { resolveCodexChatgptAccountId } from '@/utils/quota';
+import { quotaNotificationPrivacy } from '../../privacy';
 
 export interface CodexCreditOverageFeedback {
   tone: 'error' | 'warning';
@@ -119,7 +120,9 @@ export function useCodexCreditOverage(
               : 'codex_quota.credit_overage_success_blocked',
             { name: context.accountLabel }
           ),
-          'success'
+          'success',
+          undefined,
+          quotaNotificationPrivacy(file)
         );
       } else if (outcome.kind === 'unconfirmed') {
         // A same-value retry cannot settle an earlier request still in flight.

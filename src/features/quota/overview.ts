@@ -2,6 +2,7 @@ import type {
   AntigravityQuotaState,
   ClaudeQuotaState,
   CodexQuotaState,
+  CopilotQuotaState,
   DevinQuotaState,
   KimiQuotaState,
   MetaQuotaState,
@@ -81,6 +82,20 @@ export function quotaOverviewWindows(
       resetAtMs: instant(row.resetAtMs),
       periodHours: row.periodHours ?? null,
     }));
+  }
+  if (provider === 'copilot') {
+    const data = (quota as CopilotQuotaState).data;
+    if (!data) return [];
+    return [
+      {
+        id: 'premium',
+        label: 'premium',
+        labelKey: 'copilot_quota.premium',
+        remaining: percent(data.percentRemaining),
+        resetAtMs: null,
+        periodHours: null,
+      },
+    ];
   }
   if (provider === 'meta') {
     return ((quota as MetaQuotaState).data?.windows ?? []).map((window) => ({

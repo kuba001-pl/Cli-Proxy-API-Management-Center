@@ -45,6 +45,17 @@ export function useClaudeResetGrants(
   const [dialog, setDialog] = useState<{ key: string; selected: string | null } | null>(null);
   const lock = useRef(false);
   const generation = useRef(0);
+  const activeKeyRef = useRef(key);
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    activeKeyRef.current = key;
+  }, [key]);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   useEffect(() => {
     const version = ++generation.current;
     setStatus(null);
@@ -90,14 +101,16 @@ export function useClaudeResetGrants(
   const selected = open ? (dialog?.selected ?? null) : null;
   const confirm = async () => {
     if (!open || !selected || !canRedeemGrant(selected) || lock.current || !authIndex) return;
-    const version = generation.current;
+    const targetKey = key;
     const current = () =>
-      session === apiClient.getConnectionRevision() && version === generation.current;
+      mountedRef.current &&
+      session === apiClient.getConnectionRevision() &&
+      activeKeyRef.current === targetKey;
     if (!current() || useAuthStore.getState().connectionStatus !== 'connected') return;
     lock.current = true;
     setBusy(true);
     try {
-      const answer = await resetGrantOperations.run(key, authIndex, selected);
+      const answer = await resetGrantOperations.run(targetKey, authIndex, selected);
       if (!current()) return;
       if (
         !answer.unresolved &&
@@ -122,7 +135,7 @@ export function useClaudeResetGrants(
       );
     } catch (error: unknown) {
       if (!current()) return;
-      const unresolved = resetGrantOperations.inspect(key);
+      const unresolved = resetGrantOperations.inspect(targetKey);
       showNotification(
         t(
           unresolved && !unresolved.code
@@ -136,10 +149,10 @@ export function useClaudeResetGrants(
       );
     } finally {
       lock.current = false;
-      // A concurrent page-wide refresh can invalidate this read generation.
-      // Release the local lock regardless, but never refresh a replacement account.
-      setBusy(false);
-      setReload((value) => value + 1);
+      if (mountedRef.current) {
+        setBusy(false);
+        setReload((value) => value + 1);
+      }
       if (current()) onRefresh();
     }
   };

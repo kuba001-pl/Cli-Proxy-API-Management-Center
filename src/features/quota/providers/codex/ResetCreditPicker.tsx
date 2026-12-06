@@ -1,7 +1,9 @@
 import { useId } from 'react';
 import type { TFunction } from 'i18next';
 import { FieldLabel } from '@/components/ui/FieldLabel';
+import { usePrivacyStore } from '@/stores/usePrivacyStore';
 import { formatDateTimeValue } from '@/utils/format';
+import { privacyIdentity } from '@/utils/privacy';
 import type { selectableResetCredits } from '@/utils/quota/resetCredits';
 import styles from './ResetCreditPicker.module.scss';
 
@@ -24,14 +26,16 @@ export function ResetCreditPicker({
   t,
 }: ResetCreditPickerProps) {
   const id = useId();
+  const privacy = usePrivacyStore((state) => state.enabled);
   const labelId = `${id}-label`;
   const hintId = `${id}-hint`;
+  const displayName = privacyIdentity(privacy, fileName);
   return (
     <div className={styles.picker}>
       <FieldLabel
         id={labelId}
         label={t('codex_quota.reset_credit_select')}
-        hint={t('codex_quota.reset_credit_hint', { name: fileName })}
+        hint={t('codex_quota.reset_credit_hint', { name: displayName })}
         hintId={hintId}
         className={styles.head}
         labelClassName={styles.label}

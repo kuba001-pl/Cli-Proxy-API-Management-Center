@@ -4,7 +4,10 @@ import { Modal } from '@/components/ui/Modal';
 import { InfoTip } from '@/components/ui/Tooltip';
 import { IconExternalLink, IconLoader2 } from '@/components/ui/icons';
 import { getAuthFileIcon } from '@/features/authFiles/constants';
-import { deriveAuthFileIdentity } from '@/features/authFiles/identity';
+import {
+  authFileDisplayIdentity,
+  authFilePrivacyIdentities,
+} from '@/features/authFiles/privacy';
 import { createOAuthAttempts } from '@/features/oauth/oauthAttempts';
 import { validateDevinCallback } from '@/features/oauth/devinOAuth';
 import { splitAuthUrl } from '@/features/oauth/flowView';
@@ -14,8 +17,10 @@ import dialogStyles from '@/features/oauth/components/OAuthFlowDialog.module.scs
 import { captureCredentialRecovery } from '@/services/api/credentialRecovery';
 import { apiClient } from '@/services/api/client';
 import { useAuthStore, useThemeStore } from '@/stores';
+import { usePrivacyStore } from '@/stores/usePrivacyStore';
 import type { AuthFileItem } from '@/types/authFile';
 import { getErrorMessage } from '@/utils/helpers';
+import { privacyText } from '@/utils/privacy';
 import styles from './CredentialRecoveryDialog.module.scss';
 
 type Login = { state: string; url: string; code?: string };
@@ -40,6 +45,7 @@ export function CredentialRecoveryDialog({
 }) {
   const { t } = useTranslation();
   const resolvedTheme = useThemeStore((state) => state.resolvedTheme);
+  const privacy = usePrivacyStore((state) => state.enabled);
   const [run, setRun] = useState(0);
   const [phase, setPhase] = useState<Phase>('starting');
   const [login, setLogin] = useState<Login>();
@@ -167,8 +173,9 @@ export function CredentialRecoveryDialog({
     }
   };
 
-  const identity = deriveAuthFileIdentity(file);
-  const account = identity.kind === 'fileName' ? file.name : identity.primary || file.name;
+  const identity = authFileDisplayIdentity(file, privacy);
+  const privacyIdentities = authFilePrivacyIdentities(file);
+  const account = identity.primary;
   const inFlow = phase === 'starting' || phase === 'wait';
 
   return (
@@ -211,6 +218,8 @@ export function CredentialRecoveryDialog({
             callback={callback}
             submitting={submitting}
             feedback={feedback}
+            privacy={privacy}
+            privacyIdentities={privacyIdentities}
             onCallbackChange={(value) => {
               setCallback(value);
               if (feedback?.tone === 'error') setFeedback(undefined);
@@ -222,7 +231,7 @@ export function CredentialRecoveryDialog({
         {phase === 'error' && (
           <div className={dialogStyles.stack}>
             <div className={dialogStyles.alert} role="alert">
-              {error}
+              {privacyText(privacy, error, privacyIdentities)}
             </div>
             <div>
               <button type="button" className={dialogStyles.primary} onClick={retry}>
@@ -256,6 +265,8 @@ function SignInSteps({
   callback,
   submitting,
   feedback,
+  privacy,
+  privacyIdentities,
   onCallbackChange,
   onSubmit,
 }: {
@@ -263,6 +274,8 @@ function SignInSteps({
   callback: string;
   submitting: boolean;
   feedback: Feedback | undefined;
+  privacy: boolean;
+  privacyIdentities: string[];
   onCallbackChange: (value: string) => void;
   onSubmit: () => void;
 }) {
@@ -280,9 +293,9 @@ function SignInSteps({
       >
         <div className={dialogStyles.urlField} aria-busy={!url}>
           {parts ? (
-            <span className={dialogStyles.urlText} title={url}>
+            <span className={dialogStyles.urlText} title={privacyText(privacy, url)}>
               <span className={dialogStyles.urlHost}>{parts.host}</span>
-              <span className={dialogStyles.urlRest}>{parts.rest}</span>
+              <span className={dialogStyles.urlRest}>{privacyText(privacy, parts.rest)}</span>
             </span>
           ) : (
             <span className={dialogStyles.urlSkeleton} aria-label={t('siwc.starting')} />
@@ -329,6 +342,7 @@ function SignInSteps({
             <input
               id={inputId}
               className={`input ${dialogStyles.callbackInput}`}
+              type={privacy ? 'password' : 'text'}
               value={callback}
               onChange={(event) => onCallbackChange(event.target.value)}
               placeholder={t('auth_login.oauth_callback_placeholder')}
@@ -359,7 +373,7 @@ function SignInSteps({
               }
               role={feedback.tone === 'error' ? 'alert' : 'status'}
             >
-              {feedback.text}
+              {privacyText(privacy, feedback.text, privacyIdentities)}
             </p>
           )}
         </Step>

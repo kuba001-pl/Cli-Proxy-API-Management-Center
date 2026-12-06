@@ -28,7 +28,7 @@ export function useModelCatalogSync(onSynced: () => void) {
     () =>
       runModelCatalogSync(
         {
-          refreshCatalog: () => modelsApi.refreshCatalog(),
+          refreshCatalog: (isCurrent) => modelsApi.refreshCatalog(isCurrent),
           isConnected: () => useAuthStore.getState().connectionStatus === 'connected',
           getConnectionRevision: () => apiClient.getConnectionRevision(),
           isMounted: () => mountedRef.current,

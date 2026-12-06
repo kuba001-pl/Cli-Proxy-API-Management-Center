@@ -717,6 +717,13 @@ function parsePayloadModelEntries(raw: unknown, idPrefix: string): PayloadRule['
 }
 
 /** Returns translation leaf codes. Literal operands are deliberately never trimmed. */
+export class InvalidPayloadReplaceRuleError extends Error {
+  constructor(readonly errorKey: string) {
+    super(`Invalid payload.replace rules: ${errorKey}`);
+    this.name = 'InvalidPayloadReplaceRuleError';
+  }
+}
+
 export function getPayloadReplaceValidationError(rule: PayloadReplaceRule): string | undefined {
   const { role, all, paths } = rule.target;
   const positions = rule.target.positions.trim();
@@ -786,7 +793,8 @@ function parsePayloadReplaceRules(raw: unknown, document: YamlDocument): Payload
         tag.tag === 'tag:yaml.org,2002:int' && 'test' in tag && tag.test?.test(scalar.source ?? '')
     );
   };
-  if (raw === undefined) return [];
+  const isNullScalar = (node: unknown) => isScalar(node) && node.value === null;
+  if (raw === undefined || raw === null) return [];
   return (Array.isArray(raw) ? raw : [raw]).map((item, index) => {
     const record = asRecord(item);
     const target = asRecord(record?.target);
@@ -794,6 +802,7 @@ function parsePayloadReplaceRules(raw: unknown, document: YamlDocument): Payload
     if (target?.all !== undefined && typeof target.all !== 'boolean') invalid = true;
     if (
       target?.positions !== undefined &&
+      target.positions !== null &&
       (!Array.isArray(target.positions) ||
         target.positions.some((value) => typeof value !== 'number' || !Number.isSafeInteger(value)))
     )
@@ -850,6 +859,7 @@ function parsePayloadReplaceRules(raw: unknown, document: YamlDocument): Payload
     const positionsNode = get(get(ruleNode, 'target'), 'positions');
     if (
       positionsNode !== undefined &&
+      !isNullScalar(positionsNode) &&
       (!isSeq(positionsNode) || positionsNode.items.some((node) => !isIntegerPosition(node)))
     ) {
       invalid = true;
@@ -858,7 +868,7 @@ function parsePayloadReplaceRules(raw: unknown, document: YamlDocument): Payload
     const rawPaths = target?.paths;
     const paths = Array.isArray(rawPaths)
       ? rawPaths.map((path) => (typeof path === 'string' ? path : ''))
-      : rawPaths === undefined
+      : rawPaths === undefined || rawPaths === null
         ? undefined
         : [];
     if (
@@ -881,7 +891,7 @@ function parsePayloadReplaceRules(raw: unknown, document: YamlDocument): Payload
         all: target?.all === true,
         positions: Array.isArray(target?.positions)
           ? target.positions.map(String).join(', ')
-          : target?.positions === undefined
+          : target?.positions === undefined || target.positions === null
             ? ''
             : String(target.positions),
         ...(paths !== undefined && { paths }),
@@ -2089,8 +2099,11 @@ export function useVisualConfig() {
 
   const applyVisualChangesToYaml = useCallback(
     (currentYaml: string, target: 'server' | 'draft' = 'server'): string => {
-      if (visualValues.payloadReplaceRules.some((rule) => getPayloadReplaceValidationError(rule))) {
-        throw new Error('Invalid payload.replace rules');
+      const firstPayloadReplaceError = visualValues.payloadReplaceRules
+        .map((rule) => getPayloadReplaceValidationError(rule))
+        .find((error): error is string => Boolean(error));
+      if (firstPayloadReplaceError) {
+        throw new InvalidPayloadReplaceRuleError(firstPayloadReplaceError);
       }
       const invalidRule = invalidOAuthRule(visualValues.oauthErrorRules);
       if (invalidRule) throw invalidRule;

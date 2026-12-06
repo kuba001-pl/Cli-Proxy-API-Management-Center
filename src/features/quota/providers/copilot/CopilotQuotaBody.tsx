@@ -3,8 +3,9 @@ import type { CopilotQuotaState } from '@/types';
 import { QuotaMeter } from '../../components/QuotaMeter';
 import type { QuotaBodyProps } from '../../types';
 
-export function CopilotQuotaBody({ quota, classes }: QuotaBodyProps<CopilotQuotaState>) {
+export function CopilotQuotaBody({ quota, classes, part }: QuotaBodyProps<CopilotQuotaState>) {
   const { t } = useTranslation();
+  if (part === 'plan') return null;
   const data = quota.data;
   if (!data) return <div className={classes.quotaMessage}>{t('copilot_quota.unavailable')}</div>;
 

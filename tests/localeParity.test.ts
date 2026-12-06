@@ -73,7 +73,9 @@ describe('locale parity with English', () => {
         // i18next falls back to the bare key, so plural messages need either it or every
         // category the language's plural rules can select.
         const isPlural = [...enForms.keys()].some(Boolean);
-        if (isPlural && !forms.has('') && categories.some((c) => !forms.has(c))) {
+        if (!isPlural && !forms.has('')) {
+          incompletePlurals.push(key);
+        } else if (isPlural && !forms.has('') && categories.some((c) => !forms.has(c))) {
           incompletePlurals.push(key);
         }
       }

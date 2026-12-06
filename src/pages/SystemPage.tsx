@@ -92,6 +92,7 @@ export function SystemPage() {
   const [checkingVersion, setCheckingVersion] = useState(false);
   const [syncingModelCatalog, setSyncingModelCatalog] = useState(false);
 
+  const catalogSyncPendingRef = useRef(false);
   const catalogRequestId = useRef(0);
   const versionTapCount = useRef(0);
   const versionTapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -166,15 +167,24 @@ export function SystemPage() {
   };
 
   const handleCatalogRefresh = async () => {
-    if (syncingModelCatalog || modelsLoading || auth.connectionStatus !== 'connected') return;
+    if (
+      catalogSyncPendingRef.current ||
+      syncingModelCatalog ||
+      modelsLoading ||
+      auth.connectionStatus !== 'connected'
+    ) {
+      return;
+    }
     const requestId = ++catalogRequestId.current;
     const revision = apiClient.getConnectionRevision();
     const isCurrent = () =>
       requestId === catalogRequestId.current && revision === apiClient.getConnectionRevision();
+    catalogSyncPendingRef.current = true;
     setSyncingModelCatalog(true);
     try {
       await modelsApi.refreshCatalog(isCurrent);
       if (!isCurrent()) return;
+      useModelsStore.getState().clearCache();
       await fetchModels({ forceRefresh: true });
       if (!isCurrent()) return;
       showNotification(t('system_info.models_catalog_refresh_success'), 'success');
@@ -186,7 +196,10 @@ export function SystemPage() {
         'error'
       );
     } finally {
-      if (isCurrent()) setSyncingModelCatalog(false);
+      if (isCurrent()) {
+        catalogSyncPendingRef.current = false;
+        setSyncingModelCatalog(false);
+      }
     }
   };
 
@@ -322,6 +335,8 @@ export function SystemPage() {
     fetchModels();
     return () => {
       catalogRequestId.current += 1;
+      catalogSyncPendingRef.current = false;
+      setSyncingModelCatalog(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [auth.connectionStatus, auth.apiBase]);

@@ -8,7 +8,9 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
+import { usePrivacyStore } from '@/stores/usePrivacyStore';
 import type { CodexCreditOverageEntry, CodexCreditOverageOperation } from '@/types';
+import { privacyIdentity, privacyText } from '@/utils/privacy';
 import {
   formatCodexCreditOverageConfirmedAt,
   resolveCodexCreditOverageState,
@@ -51,6 +53,7 @@ export function CodexCreditOverageDialog({
   onClose,
 }: CodexCreditOverageDialogProps) {
   const { t } = useTranslation();
+  const privacy = usePrivacyStore((state) => state.enabled);
   const groupName = useId();
   const pending = pendingTarget !== null;
   const writesBlocked = writeDisabled || !contextCurrent;
@@ -75,6 +78,13 @@ export function CodexCreditOverageDialog({
   const activeFeedback = contextCurrent ? feedback : null;
   const feedbackTone = activeFeedback?.tone ?? 'warning';
   const feedbackMessage = activeFeedback?.message ?? contextMessage;
+  const maskedAccountLabel = privacyIdentity(privacy, context.accountLabel);
+  const displayFeedbackMessage = feedbackMessage
+    ? privacyText(privacy, feedbackMessage, [context.accountLabel])
+    : null;
+  const displayContextMessage = contextMessage
+    ? privacyText(privacy, contextMessage, [context.accountLabel])
+    : null;
 
   return (
     <Modal
@@ -91,7 +101,7 @@ export function CodexCreditOverageDialog({
       <dl className={styles.facts}>
         <div className={styles.fact}>
           <dt>{t('codex_quota.credit_overage_account')}</dt>
-          <dd>{context.accountLabel}</dd>
+          <dd>{maskedAccountLabel}</dd>
         </div>
         {hasBalance && (
           <div className={styles.fact}>
@@ -145,15 +155,15 @@ export function CodexCreditOverageDialog({
           </label>
         ))}
       </div>
-      {feedbackMessage && (
+      {displayFeedbackMessage && (
         <div
           className={styles.feedback}
           data-tone={feedbackTone}
           role={feedbackTone === 'error' ? 'alert' : 'status'}
         >
-          <p>{feedbackMessage}</p>
-          {activeFeedback && contextMessage && activeFeedback.message !== contextMessage && (
-            <p>{contextMessage}</p>
+          <p>{displayFeedbackMessage}</p>
+          {activeFeedback && displayContextMessage && activeFeedback.message !== contextMessage && (
+            <p>{displayContextMessage}</p>
           )}
         </div>
       )}

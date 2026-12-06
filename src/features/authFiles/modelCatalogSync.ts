@@ -4,7 +4,7 @@ import type { NotificationType } from '@/types';
 export type ModelCatalogSyncPending = { current: boolean };
 
 export type ModelCatalogSyncDeps = {
-  refreshCatalog: () => Promise<{ changedProviders: string[] }>;
+  refreshCatalog: (isCurrent?: () => boolean) => Promise<{ changedProviders: string[] }>;
   isConnected: () => boolean;
   getConnectionRevision: () => number;
   isMounted: () => boolean;
@@ -27,7 +27,7 @@ export async function syncModelCatalog(
   pending.current = true;
   deps.setSyncing(true);
   try {
-    const { changedProviders } = await deps.refreshCatalog();
+    const { changedProviders } = await deps.refreshCatalog(isCurrent);
     if (!isCurrent()) return;
     deps.clearModelCache();
     deps.onSynced();
@@ -39,8 +39,11 @@ export async function syncModelCatalog(
     );
   } catch (error: unknown) {
     if (!isCurrent()) return;
-    const message = error instanceof Error ? error.message : String(error);
-    deps.showNotification(`${deps.t('auth_files.sync_catalog_failed')}: ${message}`, 'error');
+    const message = error instanceof Error ? error.message : String(error ?? '');
+    deps.showNotification(
+      `${deps.t('auth_files.sync_catalog_failed')}${message ? `: ${message}` : ''}`,
+      'error'
+    );
   } finally {
     pending.current = false;
     if (deps.isMounted()) deps.setSyncing(false);
