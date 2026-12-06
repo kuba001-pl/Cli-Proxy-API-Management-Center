@@ -1,10 +1,10 @@
 import {
   readOAuthErrorRules,
   writeOAuthErrorRules,
-  invalidOAuthChannel,
+  invalidOAuthRule,
 } from '@/features/config/visualOAuthErrorRules';
 import { useCallback, useMemo, useReducer } from 'react';
-import { isAlias, isMap, isScalar, isSeq, parse as parseYaml, parseDocument } from 'yaml';
+import { isAlias, isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Node, Pair, YAMLMap, YAMLSeq } from 'yaml';
 import type {
   DisableImageGenerationMode,
@@ -40,7 +40,12 @@ import {
   validateVisualServer,
 } from '@/features/config/visualConfigServer';
 import { assertPortable, prepareParents } from '@/features/config/visualYamlStructure';
-import { parseConfigDocument } from '@/services/api/configYaml';
+import {
+  parseConfigDocument,
+  serializeConfigHead,
+  splitConfigStream,
+  validateConfigStream,
+} from '@/services/api/configYaml';
 import { readConfigBoolean } from '@/features/config/visualConfigBoolean';
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -318,7 +323,7 @@ export function getVisualConfigValidationErrors(
   return {
     ...validateVisualAdditions(values, dirtyFields),
     ...validateVisualServer(values),
-    oauthErrorRules: invalidOAuthChannel(values.oauthErrorRules)
+    oauthErrorRules: invalidOAuthRule(values.oauthErrorRules)
       ? 'invalid_oauth_error_rules'
       : undefined,
     port: getPortError(values.port),
@@ -1834,7 +1839,7 @@ function parseVisualValuesFromYaml(yamlContent: string): VisualConfigValues {
     throw new Error(document.errors[0]?.message ?? 'Invalid YAML');
   }
 
-  const parsedRaw: unknown = parseYaml(yamlContent) || {};
+  const parsedRaw: unknown = document.toJS() || {};
   const parsed = asRecord(parsedRaw) ?? {};
   const v8Server = asRecord(parsed?.['server']);
   const v8Routing = asRecord(parsed?.['routing']);
@@ -1869,7 +1874,7 @@ function parseVisualValuesFromYaml(yamlContent: string): VisualConfigValues {
   const newValues: VisualConfigValues = {
     ...readVisualAdditions(document),
     ...readVisualServer(document),
-    oauthErrorRules: readOAuthErrorRules(v8Oauth?.['request-scoped-errors']),
+    oauthErrorRules: readOAuthErrorRules(v8Oauth?.['request-scoped-errors'], document),
     host: typeof v8Server?.['host'] === 'string' ? v8Server?.['host'] : '',
     port: String(v8Server?.['port'] ?? ''),
 
@@ -2001,6 +2006,17 @@ function parseVisualValuesFromYaml(yamlContent: string): VisualConfigValues {
   return newValues;
 }
 
+function editVisualDocument(yaml: string, edit: (doc: YamlDocument) => string) {
+  const doc = parseConfigDocument(yaml);
+  if (doc.errors.length) throw doc.errors[0];
+  if (doc.contents && !isMap(doc.contents))
+    throw new ConfigDraftConflictError([], 'unsafe_yaml_structure');
+  if (!isMap(doc.contents)) {
+    doc.contents = doc.createNode({}) as unknown as typeof doc.contents;
+  }
+  return edit(doc);
+}
+
 export function useVisualConfig() {
   const [state, dispatch] = useReducer(
     visualConfigReducer,
@@ -2040,8 +2056,10 @@ export function useVisualConfig() {
 
   const loadVisualValuesFromYaml = useCallback((yamlContent: string) => {
     try {
-      const newValues = parseVisualValuesFromYaml(yamlContent);
-      dispatch({ type: 'load_success', values: newValues, yaml: yamlContent });
+      validateConfigStream(yamlContent);
+      const { first } = splitConfigStream(yamlContent);
+      const newValues = parseVisualValuesFromYaml(first);
+      dispatch({ type: 'load_success', values: newValues, yaml: first });
       return { ok: true as const };
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Invalid YAML';
@@ -2053,6 +2071,10 @@ export function useVisualConfig() {
   // Both documents are parsed before dispatch so a malformed draft cannot advance the baseline.
   const rebaseVisualValuesFromYaml = useCallback((serverYaml: string, draftYaml: string) => {
     try {
+      validateConfigStream(serverYaml);
+      validateConfigStream(draftYaml);
+      serverYaml = splitConfigStream(serverYaml).first;
+      draftYaml = splitConfigStream(draftYaml).first;
       const baseline = parseVisualValuesFromYaml(serverYaml);
       const draft = parseVisualValuesFromYaml(draftYaml);
       dispatch({ type: 'rebase_success', baseline, draft, draftYaml, serverYaml });
@@ -2070,12 +2092,10 @@ export function useVisualConfig() {
       if (visualValues.payloadReplaceRules.some((rule) => getPayloadReplaceValidationError(rule))) {
         throw new Error('Invalid payload.replace rules');
       }
-      try {
-        const doc = parseConfigDocument(currentYaml);
-        if (doc.errors.length > 0) return currentYaml;
-        if (!isMap(doc.contents)) {
-          doc.contents = doc.createNode({}) as unknown as typeof doc.contents;
-        }
+      const invalidRule = invalidOAuthRule(visualValues.oauthErrorRules);
+      if (invalidRule) throw invalidRule;
+      const { first, tail } = splitConfigStream(currentYaml);
+      return editVisualDocument(first, (doc) => {
         // YAML has no stable rule IDs. For rebased payload edits, retain the already
         // merged draft's AST as well as its ID snapshot. Inferring lineage solely
         // from server/draft contents is ambiguous (e.g. delete + rename + append),
@@ -2624,7 +2644,7 @@ export function useVisualConfig() {
           deleteIfMapEmpty(doc, ['requests', 'payload']);
         }
 
-        const draftYaml = doc.toString({ indent: 2, lineWidth: 120, minContentWidth: 0 });
+        const draftYaml = serializeConfigHead(doc, first) + tail;
         if (target === 'server' && rebasedPayload && hasPayloadDirtyFields(dirtyFields)) {
           // The retained AST preserves local lineage, but must never silently replace a
           // list another client changed after recovery (including unknown model fields).
@@ -2634,10 +2654,7 @@ export function useVisualConfig() {
           assertConfigListsUnchanged(rebasedPayload.serverYaml, draftYaml, currentYaml, paths);
         }
         return draftYaml;
-      } catch (error) {
-        if (error instanceof ConfigDraftConflictError) throw error;
-        return currentYaml;
-      }
+      });
     },
     [baselineValues, baselineYaml, dirtyFields, visualValues, rebasedPayload]
   );

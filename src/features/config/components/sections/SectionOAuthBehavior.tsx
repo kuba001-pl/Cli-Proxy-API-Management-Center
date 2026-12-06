@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Collapsible } from '@/components/ui/Collapsible';
 import type { ConfigSectionProps } from '../../types';
 import { OAuthErrorRulesEditor } from '../blocks/OAuthErrorRulesEditor';
-import { invalidOAuthChannel } from '../../visualOAuthErrorRules';
+import { invalidOAuthRule } from '../../visualOAuthErrorRules';
 import { CodexLiveICEServersEditor } from '../blocks/CodexLiveICEServersEditor';
 import { getValidationMessage } from '../blocks/shared';
 import {
@@ -32,13 +32,17 @@ export function SectionOAuthBehavior({
             fieldId="oauthErrorRules"
             label={t('config_management.visual.additions.oauthErrorRules.label')}
             description={t('config_management.visual.additions.oauthErrorRules.hint')}
-            error={
-              validationErrors?.oauthErrorRules
+            error={(() => {
+              const invalid = validationErrors?.oauthErrorRules
+                ? invalidOAuthRule(values.oauthErrorRules)
+                : undefined;
+              return invalid
                 ? t('config_management.visual.validation.invalid_oauth_error_rules', {
-                    channel: invalidOAuthChannel(values.oauthErrorRules),
+                    channel: invalid.channel,
+                    number: invalid.number,
                   })
-                : undefined
-            }
+                : undefined;
+            })()}
           >
             <OAuthErrorRulesEditor
               value={values.oauthErrorRules}
