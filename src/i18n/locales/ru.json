@@ -458,7 +458,11 @@
     "reload_list": "Перезагрузить файлы",
     "quota_refresh_hint": "Обновить квоту только для этих учётных данных",
     "quota_refresh_success": "Квота для \"{{name}}\" обновлена",
-    "quota_refresh_failed": "Не удалось обновить квоту для \"{{name}}\": {{message}}"
+    "quota_refresh_failed": "Не удалось обновить квоту для \"{{name}}\": {{message}}",
+    "sync_catalog_button": "Синхронизировать каталог моделей",
+    "sync_catalog_success": "Каталог моделей синхронизирован. Обновлены провайдеры: {{providers}}",
+    "sync_catalog_unchanged": "Каталог моделей синхронизирован. Изменений нет.",
+    "sync_catalog_failed": "Не удалось синхронизировать каталог моделей"
   },
   "antigravity_subscription": {
     "plan_unknown": "Неизвестно",
@@ -2069,6 +2073,7 @@
     "title": "О программе",
     "about_title": "CLI Proxy API Management Center",
     "models_title": "Доступные модели",
+    "models_desc": "Нажмите «Обновить список», чтобы увидеть актуальные доступные модели. Если новой модели нет в списке, попробуйте «Обновить каталог моделей».",
     "models_loading": "Загрузка доступных моделей...",
     "models_empty": "Сервис /models не вернул модели",
     "models_error": "Не удалось загрузить список моделей",
@@ -2090,7 +2095,13 @@
     "clear_login_desc": "Очистите локально сохранённые данные входа и выполните выход.",
     "clear_login_button": "Очистить данные входа",
     "clear_login_confirm": "Очистить локальные данные входа и выйти?",
-    "models_catalog_sources_link": "Источники каталога"
+    "models_catalog_sources_link": "Источники каталога",
+    "models_refresh_button": "Обновить список",
+    "models_refresh_success": "Список доступных моделей обновлён: {{count}}.",
+    "models_catalog_refresh_button": "Обновить каталог моделей",
+    "models_catalog_refresh_hint": "Обновить общий для всех пользователей каталог моделей, чтобы получить актуальную информацию.",
+    "models_catalog_refresh_success": "Каталог моделей обновлён.",
+    "models_catalog_refresh_failed": "Не удалось обновить каталог моделей"
   },
   "notification": {
     "save_failed": "Не удалось сохранить",

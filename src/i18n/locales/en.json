@@ -452,7 +452,11 @@
     "reload_list": "Reload files",
     "quota_refresh_hint": "Refresh quota only for this credential",
     "quota_refresh_success": "Quota refreshed for \"{{name}}\"",
-    "quota_refresh_failed": "Failed to refresh quota for \"{{name}}\": {{message}}"
+    "quota_refresh_failed": "Failed to refresh quota for \"{{name}}\": {{message}}",
+    "sync_catalog_button": "Sync model catalog",
+    "sync_catalog_success": "Model catalog synced. Updated providers: {{providers}}",
+    "sync_catalog_unchanged": "Model catalog synced. No changes.",
+    "sync_catalog_failed": "Failed to sync model catalog"
   },
   "antigravity_subscription": {
     "plan_unknown": "Unknown",
@@ -2045,6 +2049,7 @@
     "title": "About",
     "about_title": "CLI Proxy API Management Center",
     "models_title": "Available Models",
+    "models_desc": "Click “Refresh list” to see the latest available models. If a new model is missing, try “Update model catalog”.",
     "models_loading": "Loading available models...",
     "models_empty": "No models returned by /models",
     "models_error": "Failed to load model list",
@@ -2066,7 +2071,13 @@
     "clear_login_desc": "Clear locally saved login data and sign out.",
     "clear_login_button": "Clear login data",
     "clear_login_confirm": "Clear local login data and sign out now?",
-    "models_catalog_sources_link": "Catalog sources"
+    "models_catalog_sources_link": "Catalog sources",
+    "models_refresh_button": "Refresh list",
+    "models_refresh_success": "Available models refreshed: {{count}}.",
+    "models_catalog_refresh_button": "Update model catalog",
+    "models_catalog_refresh_hint": "Update the shared model catalog to get the latest model information.",
+    "models_catalog_refresh_success": "Model catalog updated.",
+    "models_catalog_refresh_failed": "Model catalog update failed"
   },
   "notification": {
     "save_failed": "Save failed",

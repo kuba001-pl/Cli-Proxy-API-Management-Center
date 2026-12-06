@@ -449,7 +449,11 @@
     "reload_list": "重新載入檔案",
     "quota_refresh_hint": "僅重新整理該驗證檔案的配額",
     "quota_refresh_success": "已重新整理「{{name}}」的配額",
-    "quota_refresh_failed": "重新整理「{{name}}」的配額失敗：{{message}}"
+    "quota_refresh_failed": "重新整理「{{name}}」的配額失敗：{{message}}",
+    "sync_catalog_button": "更新模型目錄",
+    "sync_catalog_success": "模型目錄已更新，有變更的供應商：{{providers}}",
+    "sync_catalog_unchanged": "模型目錄已是最新。",
+    "sync_catalog_failed": "更新模型目錄失敗"
   },
   "antigravity_subscription": {
     "plan_unknown": "未知",
@@ -2065,6 +2069,7 @@
     "title": "關於",
     "about_title": "CLI Proxy API Management Center",
     "models_title": "可用模型清單",
+    "models_desc": "缺新模型時，先更新模型目錄，再重新整理清單。",
     "models_loading": "正在載入可用模型...",
     "models_empty": "未從 /models 取得到模型資料",
     "models_error": "取得模型清單失敗",
@@ -2086,7 +2091,13 @@
     "clear_login_desc": "清理本地儲存的登入資訊並登出。",
     "clear_login_button": "清理登入資訊",
     "clear_login_confirm": "確認清理本地登入資訊並登出？",
-    "models_catalog_sources_link": "目錄來源"
+    "models_catalog_sources_link": "目錄來源",
+    "models_refresh_button": "重新整理清單",
+    "models_refresh_success": "可用模型清單已重新整理，共 {{count}} 個。",
+    "models_catalog_refresh_button": "更新模型目錄",
+    "models_catalog_refresh_hint": "更新所有使用者共用的模型目錄，取得最新模型資訊。",
+    "models_catalog_refresh_success": "模型目錄已更新。",
+    "models_catalog_refresh_failed": "模型目錄更新失敗"
   },
   "notification": {
     "save_failed": "儲存失敗",

@@ -41,6 +41,7 @@ import { invalidateAuthFileDerivedCaches } from '@/features/authFiles/cacheInval
 import { getAuthFileListResults } from '@/features/authFiles/logic';
 import { useAuthFilesData } from '@/features/authFiles/hooks/useAuthFilesData';
 import { useAuthFilesModels } from '@/features/authFiles/hooks/useAuthFilesModels';
+import { useModelCatalogSync } from '@/features/authFiles/hooks/useModelCatalogSync';
 import { useAuthFilesOauth } from '@/features/authFiles/hooks/useAuthFilesOauth';
 import { useAuthFilesPrefixProxyEditor } from '@/features/authFiles/hooks/useAuthFilesPrefixProxyEditor';
 import { useAuthFilesStatusBarCache } from '@/features/authFiles/hooks/useAuthFilesStatusBarCache';
@@ -121,6 +122,10 @@ export function AuthFilesPage() {
     (names?: string[]) => invalidateAuthFileDerivedCaches(invalidateModels, names),
     [invalidateModels]
   );
+
+  const { syncingModelCatalog, syncModelCatalog } = useModelCatalogSync(() => {
+    invalidateModels();
+  });
 
   const {
     files,
@@ -585,6 +590,9 @@ export function AuthFilesPage() {
         disableControls={disableControls}
         onUpload={handleUploadClick}
         onRefresh={() => void handleHeaderRefresh()}
+        syncingModelCatalog={syncingModelCatalog}
+        modelCatalogSyncDisabled={connectionStatus !== 'connected'}
+        onSyncModelCatalog={() => void syncModelCatalog()}
         refreshingCredentials={refreshingAllCredentials}
         credentialRefreshDisabled={Object.keys(manualRefreshing).length > 0}
         onRefreshCredentials={handleRefreshAllCredentials}

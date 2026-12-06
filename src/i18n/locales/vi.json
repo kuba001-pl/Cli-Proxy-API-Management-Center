@@ -452,7 +452,11 @@
     "policy_rules_hint": "Các quy tắc tùy chỉnh được ưu tiên theo thứ tự danh sách. Kế thừa hoặc danh sách trống sẽ sử dụng quy tắc kế thừa; điều này không vô hiệu hóa chúng. Mẫu biểu thức chính quy (Regex) dùng cú pháp của Go.",
     "policy_retry_invalid": "Nhập một số nguyên an toàn không âm, hoặc chọn Kế thừa.",
     "policy_aliases_invalid": "Nhập tên model và bí danh không để trống cho mỗi hàng mới hoặc đã chỉnh sửa.",
-    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống."
+    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống.",
+    "sync_catalog_button": "Đồng bộ danh mục mô hình",
+    "sync_catalog_success": "Đã đồng bộ danh mục mô hình. Nhà cung cấp được cập nhật: {{providers}}",
+    "sync_catalog_unchanged": "Đã đồng bộ danh mục mô hình. Không có thay đổi.",
+    "sync_catalog_failed": "Không thể đồng bộ danh mục mô hình"
   },
   "antigravity_subscription": {
     "plan_unknown": "Không rõ",
@@ -2001,6 +2005,7 @@
     "title": "Giới thiệu",
     "about_title": "Trung tâm Quản lý CLI Proxy API",
     "models_title": "Model khả dụng",
+    "models_desc": "Nhấn “Làm mới danh sách” để xem các mô hình khả dụng mới nhất. Nếu thiếu mô hình mới, hãy thử “Cập nhật danh mục mô hình”.",
     "models_loading": "Đang tải model khả dụng...",
     "models_empty": "/models không trả về model nào",
     "models_error": "Không thể tải danh sách model",
@@ -2022,7 +2027,13 @@
     "clear_login_desc": "Xóa dữ liệu đăng nhập đã lưu cục bộ và đăng xuất.",
     "clear_login_button": "Xóa dữ liệu đăng nhập",
     "clear_login_confirm": "Xóa dữ liệu đăng nhập cục bộ và đăng xuất ngay?",
-    "models_catalog_sources_link": "Nguồn danh mục"
+    "models_catalog_sources_link": "Nguồn danh mục",
+    "models_refresh_button": "Làm mới danh sách",
+    "models_refresh_success": "Đã làm mới danh sách mô hình khả dụng: {{count}}.",
+    "models_catalog_refresh_button": "Cập nhật danh mục mô hình",
+    "models_catalog_refresh_hint": "Cập nhật danh mục mô hình dùng chung cho mọi người để lấy thông tin mô hình mới nhất.",
+    "models_catalog_refresh_success": "Đã cập nhật danh mục mô hình.",
+    "models_catalog_refresh_failed": "Cập nhật danh mục mô hình thất bại"
   },
   "notification": {
     "save_failed": "Lưu thất bại",

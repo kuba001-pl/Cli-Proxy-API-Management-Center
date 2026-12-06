@@ -452,7 +452,11 @@
     "reload_list": "Dosyaları Yeniden Yükle",
     "quota_refresh_hint": "Yalnızca Bu Kimlik Bilgisinin Kotasını Yenile",
     "quota_refresh_success": "“{{name}}” için Kota Yenilendi",
-    "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}"
+    "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}",
+    "sync_catalog_button": "Model kataloğunu eşitle",
+    "sync_catalog_success": "Model kataloğu eşitlendi. Güncellenen sağlayıcılar: {{providers}}",
+    "sync_catalog_unchanged": "Model kataloğu eşitlendi. Değişiklik yok.",
+    "sync_catalog_failed": "Model kataloğu eşitlenemedi"
   },
   "antigravity_subscription": {
     "plan_unknown": "Bilinmiyor",
@@ -2045,6 +2049,7 @@
     "title": "Hakkında",
     "about_title": "CLIProxyAPI Yönetim Merkezi",
     "models_title": "Kullanılabilir Modeller",
+    "models_desc": "“Listeyi yenile”ye tıklayarak güncel kullanılabilir modelleri görüntüleyin. Yeni bir model görünmüyorsa “Model kataloğunu güncelle”yi deneyin.",
     "models_loading": "Kullanılabilir Modeller Yükleniyor...",
     "models_empty": "/models Hiçbir Model Döndürmedi",
     "models_error": "Model Listesi Yüklenemedi",
@@ -2066,7 +2071,13 @@
     "clear_login_desc": "Yerel Olarak Kaydedilen Giriş Verisini Temizle ve Oturumu Kapat.",
     "clear_login_button": "Giriş Verisini Temizle",
     "clear_login_confirm": "Yerel Giriş Verisi Temizlensin ve Oturum Şimdi Kapatılsın Mı?",
-    "models_catalog_sources_link": "Katalog kaynakları"
+    "models_catalog_sources_link": "Katalog kaynakları",
+    "models_refresh_button": "Listeyi yenile",
+    "models_refresh_success": "Kullanılabilir model listesi yenilendi: {{count}}.",
+    "models_catalog_refresh_button": "Model kataloğunu güncelle",
+    "models_catalog_refresh_hint": "En son model bilgilerini almak için tüm kullanıcıların paylaştığı model kataloğunu güncelleyin.",
+    "models_catalog_refresh_success": "Model kataloğu güncellendi.",
+    "models_catalog_refresh_failed": "Model kataloğu güncellenemedi"
   },
   "notification": {
     "save_failed": "Kaydedilemedi",

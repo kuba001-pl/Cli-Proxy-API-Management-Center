@@ -452,7 +452,11 @@
     "reload_list": "파일 다시 불러오기",
     "quota_refresh_hint": "이 자격 증명의 할당량만 새로 고침합니다",
     "quota_refresh_success": "\"{{name}}\"의 할당량을 새로 고쳤습니다",
-    "quota_refresh_failed": "\"{{name}}\"의 할당량 새로 고침 실패: {{message}}"
+    "quota_refresh_failed": "\"{{name}}\"의 할당량 새로 고침 실패: {{message}}",
+    "sync_catalog_button": "모델 카탈로그 동기화",
+    "sync_catalog_success": "모델 카탈로그가 동기화되었습니다. 업데이트된 제공업체: {{providers}}",
+    "sync_catalog_unchanged": "모델 카탈로그가 동기화되었습니다. 변경 사항이 없습니다.",
+    "sync_catalog_failed": "모델 카탈로그 동기화 실패"
   },
   "antigravity_subscription": {
     "plan_unknown": "알 수 없음",
@@ -2045,6 +2049,7 @@
     "title": "정보",
     "about_title": "CLI Proxy API 관리 센터",
     "models_title": "사용 가능한 모델",
+    "models_desc": "“목록 새로고침”을 눌러 최신 사용 가능한 모델을 확인하세요. 새 모델이 보이지 않으면 “모델 카탈로그 업데이트”를 시도하세요.",
     "models_loading": "사용 가능한 모델을 불러오는 중...",
     "models_empty": "/models에서 반환된 모델이 없습니다",
     "models_error": "모델 목록을 불러오지 못했습니다",
@@ -2066,7 +2071,13 @@
     "clear_login_desc": "로컬에 저장된 로그인 데이터를 지우고 로그아웃합니다.",
     "clear_login_button": "로그인 데이터 지우기",
     "clear_login_confirm": "로컬 로그인 데이터를 지우고 지금 로그아웃하시겠습니까?",
-    "models_catalog_sources_link": "카탈로그 소스"
+    "models_catalog_sources_link": "카탈로그 소스",
+    "models_refresh_button": "목록 새로고침",
+    "models_refresh_success": "사용 가능한 모델 목록을 새로고침했습니다: {{count}}개.",
+    "models_catalog_refresh_button": "모델 카탈로그 업데이트",
+    "models_catalog_refresh_hint": "모든 사용자가 공유하는 모델 카탈로그를 업데이트하여 최신 모델 정보를 가져옵니다.",
+    "models_catalog_refresh_success": "모델 카탈로그가 업데이트되었습니다.",
+    "models_catalog_refresh_failed": "모델 카탈로그 업데이트 실패"
   },
   "notification": {
     "save_failed": "저장 실패",
