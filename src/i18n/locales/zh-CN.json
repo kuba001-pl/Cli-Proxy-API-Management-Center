@@ -25,6 +25,8 @@
     "success": "成功",
     "error": "错误",
     "info": "信息",
+    "more_info": "更多说明",
+    "more_info_about": "关于「{{label}}」的说明",
     "warning": "警告",
     "loading": "加载中...",
     "connecting": "连接中...",

@@ -25,6 +25,8 @@
     "success": "Success",
     "error": "Error",
     "info": "Info",
+    "more_info": "More information",
+    "more_info_about": "More information about {{label}}",
     "warning": "Warning",
     "loading": "Loading...",
     "connecting": "Connecting...",

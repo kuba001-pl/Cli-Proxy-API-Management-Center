@@ -25,6 +25,8 @@
     "success": "성공",
     "error": "오류",
     "info": "정보",
+    "more_info": "자세한 정보",
+    "more_info_about": "{{label}}에 대한 설명",
     "warning": "경고",
     "loading": "로딩 중...",
     "connecting": "연결 중...",

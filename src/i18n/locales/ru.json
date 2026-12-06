@@ -25,6 +25,8 @@
     "success": "Успешно",
     "error": "Ошибка",
     "info": "Информация",
+    "more_info": "Подробнее",
+    "more_info_about": "Подробнее: «{{label}}»",
     "warning": "Внимание",
     "loading": "Загрузка...",
     "connecting": "Подключение...",

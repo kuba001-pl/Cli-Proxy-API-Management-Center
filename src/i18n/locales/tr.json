@@ -25,6 +25,8 @@
     "success": "Başarılı",
     "error": "Hata",
     "info": "Bilgi",
+    "more_info": "Daha fazla bilgi",
+    "more_info_about": "{{label}} hakkında bilgi",
     "warning": "Uyarı",
     "loading": "Yükleniyor...",
     "connecting": "Bağlanıyor...",

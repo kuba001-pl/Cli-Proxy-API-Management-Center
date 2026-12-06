@@ -25,6 +25,8 @@
     "success": "Thành công",
     "error": "Lỗi",
     "info": "Thông tin",
+    "more_info": "Thêm thông tin",
+    "more_info_about": "Thêm thông tin về {{label}}",
     "warning": "Cảnh báo",
     "loading": "Đang tải...",
     "connecting": "Đang kết nối...",
