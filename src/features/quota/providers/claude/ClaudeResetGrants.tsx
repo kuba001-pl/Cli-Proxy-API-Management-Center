@@ -18,7 +18,7 @@ import {
   resetGrantFailureMessageKey,
 } from './resetGrantOperations';
 import { quotaNotificationPrivacy } from '../../privacy';
-import { canChooseResetGrant } from './resetGrantChoice';
+import { canChooseResetGrant, hasRedeemableResetGrant } from './resetGrantChoice';
 import { readResetGrantsForCard, scheduleResetGrantRead } from './resetGrantReads';
 
 /** Card-owned reads; the session-scoped journal owns spending and ambiguous retries. */
@@ -97,6 +97,8 @@ export function useClaudeResetGrants(
   const blocked = !enabled || disabled || !sessionActive || !authIndex || busy || expired;
   const canRedeemGrant = (grantId: unknown) =>
     !blocked && canChooseResetGrant(status, pending?.grantId, grantId, now);
+  // Gray out the trigger when no grant can be spent (e.g. zero resets left), not only when busy.
+  const canOpen = !blocked && hasRedeemableResetGrant(status, pending?.grantId, now);
   const open = Boolean(dialog && dialog.key === key && sessionActive && enabled);
   const selected = open ? (dialog?.selected ?? null) : null;
   const confirm = async () => {
@@ -163,7 +165,7 @@ export function useClaudeResetGrants(
     open,
     selected,
     openDialog: () => {
-      if (!blocked && !lock.current) setDialog({ key, selected: null });
+      if (canOpen && !lock.current) setDialog({ key, selected: null });
     },
     closeDialog: () => {
       if (!lock.current) setDialog(null);
@@ -171,7 +173,7 @@ export function useClaudeResetGrants(
     selectGrant: (grantId: string) => {
       if (open && canRedeemGrant(grantId) && !lock.current) setDialog({ key, selected: grantId });
     },
-    blocked,
+    canOpen,
     buttonLabel: pending ? 'retry' : 'use',
     pendingGrantId: pending?.grantId,
     canRedeemGrant,
