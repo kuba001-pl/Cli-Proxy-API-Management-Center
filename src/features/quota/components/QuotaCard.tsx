@@ -193,7 +193,7 @@ export function QuotaCard(props: QuotaCardProps) {
             <button
               type="button"
               className={styles.actionPill}
-              disabled={claudeReset.blocked}
+              disabled={!claudeReset.canOpen}
               onClick={claudeReset.openDialog}
               aria-haspopup="dialog"
               title={t(`claude_reset.${claudeReset.buttonLabel}`)}

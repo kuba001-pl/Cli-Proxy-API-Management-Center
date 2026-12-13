@@ -27,3 +27,15 @@ export function canChooseResetGrant(
     (!status.cooldownUntil || Date.parse(status.cooldownUntil) <= now)
   );
 }
+
+/** The card trigger is actionable only when a pending claim or at least one grant is redeemable. */
+export function hasRedeemableResetGrant(
+  status: AnthropicResetGrantStatus | null,
+  pendingGrantId: string | undefined,
+  now: number
+): boolean {
+  if (pendingGrantId) return true;
+  return Boolean(
+    status?.grants.some((grant) => canChooseResetGrant(status, undefined, grant.id, now))
+  );
+}

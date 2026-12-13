@@ -1,5 +1,6 @@
 import {
   canChooseResetGrant,
+  hasRedeemableResetGrant,
   resetGrantKind,
 } from '../src/features/quota/providers/claude/resetGrantChoice';
 
@@ -679,6 +680,38 @@ test('card requires an explicit usable grant without recommendation or fallback'
   expect(canChooseResetGrant(null, undefined, 'a', 0)).toBe(false);
   expect(canChooseResetGrant(null, 'a', 'a', 0)).toBe(true);
   expect(canChooseResetGrant(multiple, 'a', 'b', 0)).toBe(false);
+});
+
+test('reset trigger is disabled when no grant has resets left', async () => {
+  const base = status();
+  const a = { ...base.grants[0], id: 'a' };
+  expect(hasRedeemableResetGrant({ ...base, grants: [a] }, undefined, 0)).toBe(true);
+  expect(
+    hasRedeemableResetGrant({ ...base, grants: [{ ...a, resetsLeft: 0 }] }, undefined, 0)
+  ).toBe(false);
+  expect(hasRedeemableResetGrant({ ...base, grants: [] }, undefined, 0)).toBe(false);
+  expect(
+    hasRedeemableResetGrant(
+      {
+        ...base,
+        grants: [
+          { ...a, resetsLeft: 0 },
+          { ...a, id: 'b' },
+        ],
+      },
+      undefined,
+      0
+    )
+  ).toBe(true);
+  expect(hasRedeemableResetGrant(null, undefined, 0)).toBe(false);
+  // An ambiguous claim stays retryable even if discovery no longer lists its grant.
+  expect(hasRedeemableResetGrant({ ...base, grants: [] }, 'a', 0)).toBe(true);
+
+  const card = await Bun.file('src/features/quota/components/QuotaCard.tsx').text();
+  const hook = await Bun.file('src/features/quota/providers/claude/ClaudeResetGrants.tsx').text();
+  expect(card).toContain('disabled={!claudeReset.canOpen}');
+  expect(hook).toContain('hasRedeemableResetGrant(status, pending?.grantId, now)');
+  expect(hook).toContain('if (canOpen && !lock.current) setDialog');
 });
 
 test('card retains one dialog trigger with explicit selection and no second confirmation', async () => {
